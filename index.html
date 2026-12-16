@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 28V10L16 3L29 10V28H3ZM3 17H29M16 3V28' stroke='%23a34936' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<title>SubtleFoundry — spatial study</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%}body{margin:0;background:#f2f1ec;color:#2c302d;font:14px Arial,sans-serif;--accent:#b34425;--paper:#fcfbf7;--edge:#30281823;--muted:#71716b;overflow:hidden}
+body.night{background:#202830;color:#f2eee6;--paper:#2e3740;--edge:#ffffff26;--muted:#b8c1c3;--accent:#ff9968}
+main,canvas,#photo,#sheet{position:absolute;inset:0;width:100%;height:100%}canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#photo{object-fit:contain;pointer-events:none;opacity:.48}
+header,footer,#strip,.float,#sheet{position:absolute}header,footer,nav,.row,.cluster,.float{display:flex;align-items:center}
+header{left:24px;right:24px;top:22px;justify-content:space-between;pointer-events:none}header>*{pointer-events:auto}
+h1{font:normal 29px Georgia;margin:4px 0;letter-spacing:-1px}
+small,.tag{font:10px/1.4 'Courier New',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.tag{color:var(--accent);font-weight:bold}button,summary,label{cursor:pointer}button,select{font:inherit;color:inherit;background:none;border:0;padding:10px 12px;border-radius:6px;white-space:nowrap}button:hover,summary:hover{background:var(--edge)}
+button[aria-pressed=true]{color:var(--paper);background:var(--accent)}svg{vertical-align:middle}
+.cluster,.float,details,nav,aside{background:var(--paper);border:1px solid var(--edge);border-radius:10px;box-shadow:0 3px 13px #26190a09}
+.cluster,nav{padding:4px;gap:2px;font-size:13px}
+aside{position:absolute;top:85px;right:24px;padding:15px;width:218px;max-height:calc(100% - 168px);overflow:auto;z-index:5}
+.row{justify-content:space-between;border-bottom:1px solid var(--edge);padding:8px 0;gap:10px;font-size:13px}
+input{accent-color:var(--accent)}input[type=checkbox]{width:16px;height:16px}
+input[type=range]{width:100%}p{font-size:13px;line-height:1.55;color:var(--muted)}hr{border:0;border-top:1px solid var(--edge)}
+footer{left:0;right:0;bottom:22px;justify-content:center;pointer-events:none}footer>*{pointer-events:auto}
+#strip{left:24px;bottom:90px;pointer-events:none}#strip b{display:block;font:22px Georgia;letter-spacing:-.3px;margin:4px 0}#tip{color:var(--muted);font-size:12px}
+.float{right:24px;bottom:89px;flex-direction:column;padding:4px;gap:2px}.float button{font-size:19px;padding:7px;width:36px}
+#sheet{background:inherit;padding:87px 4% 92px}#sheet svg{width:100%;height:100%}
+#pad{position:absolute;left:24px;bottom:150px;touch-action:none}
+[hidden]{display:none!important}#source{width:min(720px,94vw);background:var(--paper);color:inherit;border:1px solid var(--edge);border-radius:14px}textarea{width:100%;height:28vh;font:12px monospace}
+dialog::backdrop{background:#17100766}#source button{border:1px solid var(--edge)}
+@media(max-width:780px),(max-height:560px){header{left:12px;right:12px;top:10px}h1{font-size:21px}.tag{font-size:9px}button{padding:9px 8px}nav{overflow:auto;max-width:96vw}footer{bottom:10px}#strip{bottom:68px;left:14px}.float{right:12px;bottom:69px}aside{top:63px;right:12px;max-height:calc(100% - 130px)}#tip{font-size:11px}#strip b{font-size:18px}.cluster,nav{font-size:12px}#sheet{padding:60px 4px 105px}#pad{bottom:130px;left:14px}}
+@media(max-width:520px){h1{font-size:18px}.tag{letter-spacing:.5px}.cluster{gap:0}.cluster button{padding:9px 6px}nav button{padding:9px 6px}}
+#play{background:var(--accent);color:var(--paper)}
+#tour{color:var(--accent);font-weight:600;box-shadow:inset 0 0 0 1px var(--edge)}
+body.inside header>div:first-child{background:var(--paper);padding:7px 12px;border-radius:9px}
+body.inside h1{margin:0}
+#tour::before{content:"▶";font-size:10px;margin-right:7px}
+#strip.inside{background:var(--paper);padding:10px 14px;border-radius:9px;box-shadow:0 2px 10px #26190a18}
+#transport{max-width:calc(100% - 24px)}
+#play{min-width:76px}
+#seek{width:clamp(95px,22vw,310px);cursor:pointer;margin:0 9px}
+#time{white-space:nowrap;font:12px monospace;color:var(--muted)}
+#speed{padding:7px 4px;margin:0 4px;background:var(--paper);cursor:pointer}
+#exitTour{font-size:19px;padding:5px 10px}
+footer{flex-direction:column;gap:8px}
+#construction{font-weight:600}
+#construction:not([aria-pressed=true]){color:var(--accent);box-shadow:inset 0 0 0 1px var(--edge)}
+#constructionBar{width:min(440px,94vw)}
+#progress{flex:1;min-width:60px;cursor:pointer}
+#buildPlay{background:var(--accent);color:var(--paper);min-width:68px}
+#backStage,#nextStage{font-size:22px;line-height:18px;padding:8px 12px}
+#constructionBar button:disabled{opacity:.32;cursor:default}
+body.building :is(#strip,#zoom){bottom:134px}
+body.building #strip{background:var(--paper);padding:9px 12px;border-radius:9px}
+@media(max-width:660px){
+  #time,body.inside .tag{display:none}
+  body.inside header>div:first-child{padding:7px}
+  #nav:has(#tour:not([hidden])){display:grid;grid-template-columns:repeat(6,1fr);width:min(96vw,460px)}
+  #nav:has(#tour:not([hidden])) button:nth-child(n+7){grid-column:span 2}
+  body.building:has(#nav:not([hidden]) #tour:not([hidden])) :is(#strip,#zoom){bottom:155px}
+  body.building #strip{max-width:calc(100% - 80px)}
+  #nav[hidden]{display:none!important}
+  #nav button{padding-inline:2px}
+  body:has(#nav:not([hidden]) #tour:not([hidden])) :is(#strip,#zoom){bottom:102px}
+  body:has(#nav:not([hidden]) #tour:not([hidden])) #pad{bottom:177px}
+  #transport{width:100%;font-size:12px}
+  #seek{flex:1;min-width:40px;margin:0 4px}
+  #play{min-width:58px}
+  #speed{padding:6px 0;margin:0}
+  #strip.inside{padding:7px 10px}
+  #tour::before{display:none}
+  #nav button{font-size:clamp(10px,3vw,12px)}
+  #tip{display:none}
+}
+@media(max-width:360px){header .cluster button{padding-inline:4px} h1{font-size:16px} #strip.inside b,body.building #strip b{font-size:16px}}
+@media(max-width:440px){
+  header{flex-wrap:wrap;gap:4px}
+  header>.cluster{margin-left:auto}
+  #strip.inside{max-width:calc(100% - 85px)}
+}
+</style></head>
+<body><main id="viewport"></main><img hidden id="photo" alt="Local comparison"><div id="sheet" hidden></div>
+<header><div><div class="tag">01 / Spatial study</div><h1>SubtleFoundry</h1></div>
+<div class="cluster"><button id="light">Evening</button><button id="layers">Layers</button><button id="tools">More</button></div></header>
+<aside id="list" hidden></aside>
+<aside id="menu" hidden>
+<small>Study tools</small>
+<button id="plans" class="row">Drawings</button>
+<button id="load" class="row">Compare a photo</button><input type="file" id="file" accept="image/*" hidden>
+<div id="blend" hidden><input type="range" id="alpha" value="48" aria-label="Photo opacity"><button id="clear">Remove photo</button></div>
+
+<p id="info"></p><p id="engine">Preparing model…</p></aside>
+<div class="float" id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" title="Reset view" aria-label="Reset view">↺</button></div>
+<div id="pad" class="cluster" hidden><button data-k="a">←</button><button data-k="w">↑</button><button data-k="s">↓</button><button data-k="d">→</button></div>
+<div id="strip"><small id="counter"></small><b id="caption"></b><span id="tip"></span></div>
+<footer>
+<div class="cluster" id="constructionBar" hidden>
+<button id="buildPlay">Play</button>
+<button id="backStage" aria-label="Previous construction stage">‹</button>
+<input id="progress" type="range" aria-label="Construction progress" min="0" max="60" step="1" value="30">
+<button id="nextStage" aria-label="Next construction stage">›</button>
+</div>
+<nav id="nav" aria-label="Views"><button id="tour">Walkthrough</button><button id="construction">Construction</button></nav><div class="cluster" id="transport" hidden>
+<button id="play">Pause</button>
+<input type="range" id="seek" aria-label="Walkthrough position in seconds" min="0" step="0.01" value="0">
+<span id="time"></span>
+<select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button id="takeover">Walk freely</button>
+<button id="exitTour" aria-label="Exit walkthrough" title="Exit walkthrough">×</button>
+</div></footer>
+<script type="module" src="./src/main.ts"></script></body></html>

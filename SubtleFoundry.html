@@ -1,0 +1,1061 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 28V10L16 3L29 10V28H3ZM3 17H29M16 3V28' stroke='%23a34936' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<title>SubtleFoundry — spatial study</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%}body{margin:0;background:#f2f1ec;color:#2c302d;font:14px Arial,sans-serif;--accent:#b34425;--paper:#fcfbf7;--edge:#30281823;--muted:#71716b;overflow:hidden}
+body.night{background:#202830;color:#f2eee6;--paper:#2e3740;--edge:#ffffff26;--muted:#b8c1c3;--accent:#ff9968}
+main,canvas,#photo,#sheet{position:absolute;inset:0;width:100%;height:100%}canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#photo{object-fit:contain;pointer-events:none;opacity:.48}
+header,footer,#strip,.float,#sheet{position:absolute}header,footer,nav,.row,.cluster,.float{display:flex;align-items:center}
+header{left:24px;right:24px;top:22px;justify-content:space-between;pointer-events:none}header>*{pointer-events:auto}
+h1{font:normal 29px Georgia;margin:4px 0;letter-spacing:-1px}
+small,.tag{font:10px/1.4 'Courier New',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.tag{color:var(--accent);font-weight:bold}button,summary,label{cursor:pointer}button,select{font:inherit;color:inherit;background:none;border:0;padding:10px 12px;border-radius:6px;white-space:nowrap}button:hover,summary:hover{background:var(--edge)}
+button[aria-pressed=true]{color:var(--paper);background:var(--accent)}svg{vertical-align:middle}
+.cluster,.float,details,nav,aside{background:var(--paper);border:1px solid var(--edge);border-radius:10px;box-shadow:0 3px 13px #26190a09}
+.cluster,nav{padding:4px;gap:2px;font-size:13px}
+aside{position:absolute;top:85px;right:24px;padding:15px;width:218px;max-height:calc(100% - 168px);overflow:auto;z-index:5}
+.row{justify-content:space-between;border-bottom:1px solid var(--edge);padding:8px 0;gap:10px;font-size:13px}
+input{accent-color:var(--accent)}input[type=checkbox]{width:16px;height:16px}
+input[type=range]{width:100%}p{font-size:13px;line-height:1.55;color:var(--muted)}hr{border:0;border-top:1px solid var(--edge)}
+footer{left:0;right:0;bottom:22px;justify-content:center;pointer-events:none}footer>*{pointer-events:auto}
+#strip{left:24px;bottom:90px;pointer-events:none}#strip b{display:block;font:22px Georgia;letter-spacing:-.3px;margin:4px 0}#tip{color:var(--muted);font-size:12px}
+.float{right:24px;bottom:89px;flex-direction:column;padding:4px;gap:2px}.float button{font-size:19px;padding:7px;width:36px}
+#sheet{background:inherit;padding:87px 4% 92px}#sheet svg{width:100%;height:100%}
+#pad{position:absolute;left:24px;bottom:150px;touch-action:none}
+[hidden]{display:none!important}#source{width:min(720px,94vw);background:var(--paper);color:inherit;border:1px solid var(--edge);border-radius:14px}textarea{width:100%;height:28vh;font:12px monospace}
+dialog::backdrop{background:#17100766}#source button{border:1px solid var(--edge)}
+@media(max-width:780px),(max-height:560px){header{left:12px;right:12px;top:10px}h1{font-size:21px}.tag{font-size:9px}button{padding:9px 8px}nav{overflow:auto;max-width:96vw}footer{bottom:10px}#strip{bottom:68px;left:14px}.float{right:12px;bottom:69px}aside{top:63px;right:12px;max-height:calc(100% - 130px)}#tip{font-size:11px}#strip b{font-size:18px}.cluster,nav{font-size:12px}#sheet{padding:60px 4px 105px}#pad{bottom:130px;left:14px}}
+@media(max-width:520px){h1{font-size:18px}.tag{letter-spacing:.5px}.cluster{gap:0}.cluster button{padding:9px 6px}nav button{padding:9px 6px}}
+#play{background:var(--accent);color:var(--paper)}
+#tour{color:var(--accent);font-weight:600;box-shadow:inset 0 0 0 1px var(--edge)}
+body.inside header>div:first-child{background:var(--paper);padding:7px 12px;border-radius:9px}
+body.inside h1{margin:0}
+#tour::before{content:"▶";font-size:10px;margin-right:7px}
+#strip.inside{background:var(--paper);padding:10px 14px;border-radius:9px;box-shadow:0 2px 10px #26190a18}
+#transport{max-width:calc(100% - 24px)}
+#play{min-width:76px}
+#seek{width:clamp(95px,22vw,310px);cursor:pointer;margin:0 9px}
+#time{white-space:nowrap;font:12px monospace;color:var(--muted)}
+#speed{padding:7px 4px;margin:0 4px;background:var(--paper);cursor:pointer}
+#exitTour{font-size:19px;padding:5px 10px}
+footer{flex-direction:column;gap:8px}
+#construction{font-weight:600}
+#construction:not([aria-pressed=true]){color:var(--accent);box-shadow:inset 0 0 0 1px var(--edge)}
+#constructionBar{width:min(440px,94vw)}
+#progress{flex:1;min-width:60px;cursor:pointer}
+#buildPlay{background:var(--accent);color:var(--paper);min-width:68px}
+#backStage,#nextStage{font-size:22px;line-height:18px;padding:8px 12px}
+#constructionBar button:disabled{opacity:.32;cursor:default}
+body.building :is(#strip,#zoom){bottom:134px}
+body.building #strip{background:var(--paper);padding:9px 12px;border-radius:9px}
+@media(max-width:660px){
+  #time,body.inside .tag{display:none}
+  body.inside header>div:first-child{padding:7px}
+  #nav:has(#tour:not([hidden])){display:grid;grid-template-columns:repeat(6,1fr);width:min(96vw,460px)}
+  #nav:has(#tour:not([hidden])) button:nth-child(n+7){grid-column:span 2}
+  body.building:has(#nav:not([hidden]) #tour:not([hidden])) :is(#strip,#zoom){bottom:155px}
+  body.building #strip{max-width:calc(100% - 80px)}
+  #nav[hidden]{display:none!important}
+  #nav button{padding-inline:2px}
+  body:has(#nav:not([hidden]) #tour:not([hidden])) :is(#strip,#zoom){bottom:102px}
+  body:has(#nav:not([hidden]) #tour:not([hidden])) #pad{bottom:177px}
+  #transport{width:100%;font-size:12px}
+  #seek{flex:1;min-width:40px;margin:0 4px}
+  #play{min-width:58px}
+  #speed{padding:6px 0;margin:0}
+  #strip.inside{padding:7px 10px}
+  #tour::before{display:none}
+  #nav button{font-size:clamp(10px,3vw,12px)}
+  #tip{display:none}
+}
+@media(max-width:360px){header .cluster button{padding-inline:4px} h1{font-size:16px} #strip.inside b,body.building #strip b{font-size:16px}}
+@media(max-width:440px){
+  header{flex-wrap:wrap;gap:4px}
+  header>.cluster{margin-left:auto}
+  #strip.inside{max-width:calc(100% - 85px)}
+}
+</style></head>
+<body><main id="viewport"></main><img hidden id="photo" alt="Local comparison"><div id="sheet" hidden></div>
+<header><div><div class="tag">01 / Spatial study</div><h1>SubtleFoundry</h1></div>
+<div class="cluster"><button id="light">Evening</button><button id="layers">Layers</button><button id="tools">More</button></div></header>
+<aside id="list" hidden></aside>
+<aside id="menu" hidden>
+<small>Study tools</small>
+<button id="plans" class="row">Drawings</button>
+<button id="load" class="row">Compare a photo</button><input type="file" id="file" accept="image/*" hidden>
+<div id="blend" hidden><input type="range" id="alpha" value="48" aria-label="Photo opacity"><button id="clear">Remove photo</button></div>
+<button class="row" id="export">Save project</button>
+<p id="info"></p><p id="engine">Preparing model…</p></aside>
+<div class="float" id="zoom"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset" title="Reset view" aria-label="Reset view">↺</button></div>
+<div id="pad" class="cluster" hidden><button data-k="a">←</button><button data-k="w">↑</button><button data-k="s">↓</button><button data-k="d">→</button></div>
+<div id="strip"><small id="counter"></small><b id="caption"></b><span id="tip"></span></div>
+<footer>
+<div class="cluster" id="constructionBar" hidden>
+<button id="buildPlay">Play</button>
+<button id="backStage" aria-label="Previous construction stage">‹</button>
+<input id="progress" type="range" aria-label="Construction progress" min="0" max="60" step="1" value="30">
+<button id="nextStage" aria-label="Next construction stage">›</button>
+</div>
+<nav id="nav" aria-label="Views"><button id="tour">Walkthrough</button><button id="construction">Construction</button></nav><div class="cluster" id="transport" hidden>
+<button id="play">Pause</button>
+<input type="range" id="seek" aria-label="Walkthrough position in seconds" min="0" step="0.01" value="0">
+<span id="time"></span>
+<select id="speed" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button id="takeover">Walk freely</button>
+<button id="exitTour" aria-label="Exit walkthrough" title="Exit walkthrough">×</button>
+</div></footer>
+<dialog id="source"><div class="row"><b>Project files</b><button id="close">Close</button></div><p>Save the standalone viewer as SubtleFoundry.html and open it in a browser. The Three.js module loads online. A software renderer is built in for offline use. For a local project, open this HTML in Chrome or Edge and choose SubtleFoundry. The exporter creates viewer inside it. Existing files are preserved.</p>
+<button id="folder">Save project to folder</button> <button id="save">Save HTML</button> <button id="zip">Vite project (.zip)</button> <button id="copy">Select HTML</button><p id="status"></p>
+<textarea id="code" readonly spellcheck="false" aria-label="Standalone HTML source"></textarea></dialog>
+<script>(function(){
+"use strict";
+const pageHeader="<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 28V10L16 3L29 10V28H3ZM3 17H29M16 3V28' stroke='%23a34936' stroke-width='3' fill='none'/%3E%3C/svg%3E\">\n<title>SubtleFoundry — spatial study</title>\n<style>\n*{box-sizing:border-box}html,body{width:100%;height:100%}body{margin:0;background:#f2f1ec;color:#2c302d;font:14px Arial,sans-serif;--accent:#b34425;--paper:#fcfbf7;--edge:#30281823;--muted:#71716b;overflow:hidden}\nbody.night{background:#202830;color:#f2eee6;--paper:#2e3740;--edge:#ffffff26;--muted:#b8c1c3;--accent:#ff9968}\nmain,canvas,#photo,#sheet{position:absolute;inset:0;width:100%;height:100%}canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#photo{object-fit:contain;pointer-events:none;opacity:.48}\nheader,footer,#strip,.float,#sheet{position:absolute}header,footer,nav,.row,.cluster,.float{display:flex;align-items:center}\nheader{left:24px;right:24px;top:22px;justify-content:space-between;pointer-events:none}header>*{pointer-events:auto}\nh1{font:normal 29px Georgia;margin:4px 0;letter-spacing:-1px}\nsmall,.tag{font:10px/1.4 'Courier New',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}\n.tag{color:var(--accent);font-weight:bold}button,summary,label{cursor:pointer}button,select{font:inherit;color:inherit;background:none;border:0;padding:10px 12px;border-radius:6px;white-space:nowrap}button:hover,summary:hover{background:var(--edge)}\nbutton[aria-pressed=true]{color:var(--paper);background:var(--accent)}svg{vertical-align:middle}\n.cluster,.float,details,nav,aside{background:var(--paper);border:1px solid var(--edge);border-radius:10px;box-shadow:0 3px 13px #26190a09}\n.cluster,nav{padding:4px;gap:2px;font-size:13px}\naside{position:absolute;top:85px;right:24px;padding:15px;width:218px;max-height:calc(100% - 168px);overflow:auto;z-index:5}\n.row{justify-content:space-between;border-bottom:1px solid var(--edge);padding:8px 0;gap:10px;font-size:13px}\ninput{accent-color:var(--accent)}input[type=checkbox]{width:16px;height:16px}\ninput[type=range]{width:100%}p{font-size:13px;line-height:1.55;color:var(--muted)}hr{border:0;border-top:1px solid var(--edge)}\nfooter{left:0;right:0;bottom:22px;justify-content:center;pointer-events:none}footer>*{pointer-events:auto}\n#strip{left:24px;bottom:90px;pointer-events:none}#strip b{display:block;font:22px Georgia;letter-spacing:-.3px;margin:4px 0}#tip{color:var(--muted);font-size:12px}\n.float{right:24px;bottom:89px;flex-direction:column;padding:4px;gap:2px}.float button{font-size:19px;padding:7px;width:36px}\n#sheet{background:inherit;padding:87px 4% 92px}#sheet svg{width:100%;height:100%}\n#pad{position:absolute;left:24px;bottom:150px;touch-action:none}\n[hidden]{display:none!important}#source{width:min(720px,94vw);background:var(--paper);color:inherit;border:1px solid var(--edge);border-radius:14px}textarea{width:100%;height:28vh;font:12px monospace}\ndialog::backdrop{background:#17100766}#source button{border:1px solid var(--edge)}\n@media(max-width:780px),(max-height:560px){header{left:12px;right:12px;top:10px}h1{font-size:21px}.tag{font-size:9px}button{padding:9px 8px}nav{overflow:auto;max-width:96vw}footer{bottom:10px}#strip{bottom:68px;left:14px}.float{right:12px;bottom:69px}aside{top:63px;right:12px;max-height:calc(100% - 130px)}#tip{font-size:11px}#strip b{font-size:18px}.cluster,nav{font-size:12px}#sheet{padding:60px 4px 105px}#pad{bottom:130px;left:14px}}\n@media(max-width:520px){h1{font-size:18px}.tag{letter-spacing:.5px}.cluster{gap:0}.cluster button{padding:9px 6px}nav button{padding:9px 6px}}\n#play{background:var(--accent);color:var(--paper)}\n#tour{color:var(--accent);font-weight:600;box-shadow:inset 0 0 0 1px var(--edge)}\nbody.inside header>div:first-child{background:var(--paper);padding:7px 12px;border-radius:9px}\nbody.inside h1{margin:0}\n#tour::before{content:\"▶\";font-size:10px;margin-right:7px}\n#strip.inside{background:var(--paper);padding:10px 14px;border-radius:9px;box-shadow:0 2px 10px #26190a18}\n#transport{max-width:calc(100% - 24px)}\n#play{min-width:76px}\n#seek{width:clamp(95px,22vw,310px);cursor:pointer;margin:0 9px}\n#time{white-space:nowrap;font:12px monospace;color:var(--muted)}\n#speed{padding:7px 4px;margin:0 4px;background:var(--paper);cursor:pointer}\n#exitTour{font-size:19px;padding:5px 10px}\nfooter{flex-direction:column;gap:8px}\n#construction{font-weight:600}\n#construction:not([aria-pressed=true]){color:var(--accent);box-shadow:inset 0 0 0 1px var(--edge)}\n#constructionBar{width:min(440px,94vw)}\n#progress{flex:1;min-width:60px;cursor:pointer}\n#buildPlay{background:var(--accent);color:var(--paper);min-width:68px}\n#backStage,#nextStage{font-size:22px;line-height:18px;padding:8px 12px}\n#constructionBar button:disabled{opacity:.32;cursor:default}\nbody.building :is(#strip,#zoom){bottom:134px}\nbody.building #strip{background:var(--paper);padding:9px 12px;border-radius:9px}\n@media(max-width:660px){\n  #time,body.inside .tag{display:none}\n  body.inside header>div:first-child{padding:7px}\n  #nav:has(#tour:not([hidden])){display:grid;grid-template-columns:repeat(6,1fr);width:min(96vw,460px)}\n  #nav:has(#tour:not([hidden])) button:nth-child(n+7){grid-column:span 2}\n  body.building:has(#nav:not([hidden]) #tour:not([hidden])) :is(#strip,#zoom){bottom:155px}\n  body.building #strip{max-width:calc(100% - 80px)}\n  #nav[hidden]{display:none!important}\n  #nav button{padding-inline:2px}\n  body:has(#nav:not([hidden]) #tour:not([hidden])) :is(#strip,#zoom){bottom:102px}\n  body:has(#nav:not([hidden]) #tour:not([hidden])) #pad{bottom:177px}\n  #transport{width:100%;font-size:12px}\n  #seek{flex:1;min-width:40px;margin:0 4px}\n  #play{min-width:58px}\n  #speed{padding:6px 0;margin:0}\n  #strip.inside{padding:7px 10px}\n  #tour::before{display:none}\n  #nav button{font-size:clamp(10px,3vw,12px)}\n  #tip{display:none}\n}\n@media(max-width:360px){header .cluster button{padding-inline:4px} h1{font-size:16px} #strip.inside b,body.building #strip b{font-size:16px}}\n@media(max-width:440px){\n  header{flex-wrap:wrap;gap:4px}\n  header>.cluster{margin-left:auto}\n  #strip.inside{max-width:calc(100% - 85px)}\n}\n</style></head>\n<body><main id=\"viewport\"></main><img hidden id=\"photo\" alt=\"Local comparison\"><div id=\"sheet\" hidden></div>\n<header><div><div class=\"tag\">01 / Spatial study</div><h1>SubtleFoundry</h1></div>\n<div class=\"cluster\"><button id=\"light\">Evening</button><button id=\"layers\">Layers</button><button id=\"tools\">More</button></div></header>\n<aside id=\"list\" hidden></aside>\n<aside id=\"menu\" hidden>\n<small>Study tools</small>\n<button id=\"plans\" class=\"row\">Drawings</button>\n<button id=\"load\" class=\"row\">Compare a photo</button><input type=\"file\" id=\"file\" accept=\"image/*\" hidden>\n<div id=\"blend\" hidden><input type=\"range\" id=\"alpha\" value=\"48\" aria-label=\"Photo opacity\"><button id=\"clear\">Remove photo</button></div>\n<button class=\"row\" id=\"export\">Save project</button>\n<p id=\"info\"></p><p id=\"engine\">Preparing model…</p></aside>\n<div class=\"float\" id=\"zoom\"><button id=\"plus\" aria-label=\"Zoom in\">+</button><button id=\"minus\" aria-label=\"Zoom out\">−</button><button id=\"reset\" title=\"Reset view\" aria-label=\"Reset view\">↺</button></div>\n<div id=\"pad\" class=\"cluster\" hidden><button data-k=\"a\">←</button><button data-k=\"w\">↑</button><button data-k=\"s\">↓</button><button data-k=\"d\">→</button></div>\n<div id=\"strip\"><small id=\"counter\"></small><b id=\"caption\"></b><span id=\"tip\"></span></div>\n<footer>\n<div class=\"cluster\" id=\"constructionBar\" hidden>\n<button id=\"buildPlay\">Play</button>\n<button id=\"backStage\" aria-label=\"Previous construction stage\">‹</button>\n<input id=\"progress\" type=\"range\" aria-label=\"Construction progress\" min=\"0\" max=\"60\" step=\"1\" value=\"30\">\n<button id=\"nextStage\" aria-label=\"Next construction stage\">›</button>\n</div>\n<nav id=\"nav\" aria-label=\"Views\"><button id=\"tour\">Walkthrough</button><button id=\"construction\">Construction</button></nav><div class=\"cluster\" id=\"transport\" hidden>\n<button id=\"play\">Pause</button>\n<input type=\"range\" id=\"seek\" aria-label=\"Walkthrough position in seconds\" min=\"0\" step=\"0.01\" value=\"0\">\n<span id=\"time\"></span>\n<select id=\"speed\" aria-label=\"Playback speed\"><option value=\"0.5\">0.5×</option><option value=\"1\" selected>1×</option><option value=\"1.5\">1.5×</option><option value=\"2\">2×</option></select>\n<button id=\"takeover\">Walk freely</button>\n<button id=\"exitTour\" aria-label=\"Exit walkthrough\" title=\"Exit walkthrough\">×</button>\n</div></footer>\n<dialog id=\"source\"><div class=\"row\"><b>Project files</b><button id=\"close\">Close</button></div><p>Save the standalone viewer as SubtleFoundry.html and open it in a browser. The Three.js module loads online. A software renderer is built in for offline use. For a local project, open this HTML in Chrome or Edge and choose SubtleFoundry. The exporter creates viewer inside it. Existing files are preserved.</p>\n<button id=\"folder\">Save project to folder</button> <button id=\"save\">Save HTML</button> <button id=\"zip\">Vite project (.zip)</button> <button id=\"copy\">Select HTML</button><p id=\"status\"></p>\n<textarea id=\"code\" readonly spellcheck=\"false\" aria-label=\"Standalone HTML source\"></textarea></dialog>\n";
+const ownScript=document.currentScript.textContent;
+const original=pageHeader+"<script>"+ownScript+"<\/script></body></html>";
+const bundle={html:pageHeader,readme:"# SubtleFoundry\n\nRun npm install and npm run dev in SubtleFoundry/viewer. Use npm run build for a production build and npm run preview to serve it. Use a current Node 22 LTS or newer. The standalone SubtleFoundry.html also opens directly from disk. It loads Three.js 0.177.0 from jsDelivr and falls back to software rendering when offline. The Vite build uses the installed Three.js module.\n\n## Construction\n\nChoose **Construction** in the bottom bar or open `/?construction=1`. The model opens at the brickwork stage. Use the arrows to jump between seven milestones, drag the slider for smaller changes, or press **Play** to continue the build. At the end, **Replay** starts from the footings. Orbit and zoom remain available throughout. Select **Orbit** to return to the finished building.\n\nThe sequence is a visual interpretation of the construction photos. The footings, positions of temporary platforms and materials, and order of individual operations are estimates. The **Site** layer includes the temporary equipment.\n\n## Walkthrough\n\nSelect **Walkthrough** beside **Walk** in the bottom bar or open `/?tour=1` on the local server. The 45-second route enters the gate, crosses the ground floor, climbs the stairs and follows the gallery to the rear mezzanine.\n\nPause or scrub to inspect a detail. Drag to pause and look around. Resume returns the camera to the route. Choose **Walk freely** or use WASD to take over at that spot. The × button or Escape returns to the previous view.\n\n## Controls\n\nDrag to orbit. Right-drag or Shift-drag to pan. Scroll or pinch to zoom. Ground and Upper start with interior views. In Walk use WASD or arrow keys and drag to look. Enter through the right gate, turn left around the staircase, walk to the far end of the stairs and turn toward the street to climb. Walk is a floor-height camera with simple boundaries, not full collision physics. Layers affects the current view. More contains the four schematic drawings and a local image overlay. Pick Front.jpg to fit a portrait camera, then pan and zoom to refine the alignment. Images remain in the browser.\n\n## Geometry\n\nEdit src/dimensions.ts and reload. One unit equals one estimated metre. +X is street right, +Y up, -Z into the lot. The July replica indicates the main pitch and placement. August 28 and 30 show steel and brick. September 8 (133807) and September 13 (100902, 100926, 144828) establish the side gallery, stairs and central void. The October 12 photo informs the rear and interior joinery. Front.jpg sets the gabion, pedestrian gate, cladding and evening lighting. No photos are bundled.\n\nThis is a visual reconstruction. The overall size, frame spacing, tread count, wall thicknesses, roof sheet boundaries, railing details, rear infill, joinery and lighting are inferred. The neighbouring buildings are optional simple masses. The section and elevations are schematic. The drawings are unsuitable for fabrication or engineering. Calibrate width, depth and heights with field measurements before relying on them. Smaller details such as shelving and hardware have fixed sizes.\n"};
+const buildProject=files=>{
+ const {html,model,render,drawings,control,readme}=files;
+ const dims=model.slice(0,model.indexOf("const {width")).replace("const D=","export const D=");
+ const data="D,W,L,H,E,R,F,B,A,X,Z,S,rise,tread,palette,layers,parts,lamps,random,add,sub,mul,cross,unit,dot,stations,door";
+ const math="import {"+data+"} from './model.js';\n";
+ const js=control.replace("const T=await import('https://cdn.jsdelivr.net/npm/three@0.177.0/build/three.module.js');","const T=await loadThree();");
+ const page=html.replace('<button class="row" id="export">Save project</button>','').split('<dialog')[0];
+ return {
+ 'package.json':JSON.stringify({name:"subtlefoundry",private:true,type:"module",scripts:{dev:"vite",build:"tsc --noEmit && vite build",preview:"vite preview"},dependencies:{three:"0.177.0"},devDependencies:{"@types/three":"0.177.0",typescript:"~5.8.3",vite:"^6.3.5"}},null,2),
+ 'tsconfig.json':JSON.stringify({compilerOptions:{target:"ES2022",module:"ESNext",moduleResolution:"Bundler",allowJs:true,checkJs:false,strict:true,skipLibCheck:true,noEmit:true},include:["src"]},null,2),
+ 'index.html':page+'<script type="module" src="./src/main.ts"><\/script></body></html>',
+ 'src/main.ts':"import {boot} from './viewer.js';\nimport {D} from './dimensions';\nconst loadThree = ():Promise<typeof import('three')> => import('three');\nif (D.front+D.rear+D.run>=D.depth || D.ridge<=D.eave || D.eave<=D.deck || D.width/2<=D.walk+1 || D.steps<1) throw new Error('Incompatible deck, stair or roof dimensions');\nboot(loadThree);\n",
+ 'src/dimensions.ts':dims,
+ 'src/model.js':"import {D} from './dimensions';\n"+model.slice(model.indexOf("const {width"))+"\nexport {"+data+"};\n",
+ 'src/drawings.js':math+"export "+drawings.trim()+"\n",
+ 'src/renderer.js':math+"export function createRenderers(state){\n"+render.replace(/\bnight\b/g,"state.night").replace(/\bshow\b/g,"state.show")+"\nreturn {webgl,software};\n}\n",
+ 'src/viewer.js':math+"import {drawing} from './drawings.js';\nimport {createRenderers} from './renderer.js';\nexport function boot(loadThree){\nconst {webgl,software}=createRenderers({get night(){return night},get show(){return show}});\n"+js.replace("!$('source').open&&","")+"\n}\n",
+ 'README.md':readme
+ }
+};
+// File model
+// Coordinates in metres. Origin at the street threshold, positive Y up.
+const D={width:6.4, depth:14.4, deck:2.75, eave:4.55, ridge:5.8,
+  front:3.8, rear:3.25, walk:1.05, steps:14, run:3.55, bays:8, gate:1.02};
+const {width:W,depth:L,deck:H,eave:E,ridge:R,front:F,rear:B,walk:A}=D;
+const X=W/2, Z=L-B, S=X-A, rise=H/D.steps, tread=D.run/D.steps;
+const palette={
+  oxide:0x86372b, red:0xa34936, dark:0x463635, seam:0x655e52, wire:0x665747,
+  tin:0xbabbb6, zinc:0xe0ded5, milk:0xc3d1ce, glass:0x637479,
+  stone:0xae9783, slab:0xb8aea0, lime:0xd5cfc1, brick:0xad644a, 
+  wood:0x906044, ply:0xc39364, gravel:0xa99e8d, bulb:0xfff2d2, context:0xe5dfd3
+};
+const layers=['Frame','Masonry','Decks','Stairs','Facade','Roof','Interior','Site','Neighbours'];
+const parts=[], lamps=[];
+// Construction runs from 0 to 60. Temporary work disappears at its end step.
+let group=0,seed=23,from=0,until=Infinity;
+function stage(start,end=Infinity){from=start;until=end}
+function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+const add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]),
+ mul=(a,k)=>a.map(v=>v*k), cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x],
+ unit=a=>mul(a,1/(Math.hypot(...a)||1)), dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+function face(m,p,t=1){
+  const n=unit(cross(sub(p[1],p[0]),sub(p[2],p[0])));
+  parts.push({g:group,m,p,n,t,from,until});
+}
+// Counterclockwise faces viewed from outside.
+function solid(m,p,v,t=1){
+  const q=p.map(a=>add(a,v));
+  face(m,p.slice().reverse(),t);face(m,q,t);
+  p.forEach((a,i)=>{let j=(i+1)%p.length;face(m,[a,p[j],q[j],q[i]],t)});
+}
+function box(m,x,y,z,w,h,d,t=1){
+  const l=x-w/2,r=x+w/2,b=y-h/2,u=y+h/2,k=z-d/2;
+  solid(m,[[l,b,k],[r,b,k],[r,u,k],[l,u,k]],[0,0,d],t);
+}
+function beam(m,a,b,w,h=w){
+  const v=sub(b,a),s=mul(unit(cross(v,Math.abs(v[1])>.98*Math.hypot(...v)?[0,0,1]:[0,1,0])),w/2);
+  const u=mul(unit(cross(v,s)),h/2);
+  solid(m,[sub(sub(a,s),u),sub(add(a,s),u),add(add(a,s),u),add(sub(a,s),u)],v);
+}
+function deck(x,a,b,w){
+  stage(b===L?38:a===0?39:40);
+  box('slab',x,H-.07,-(a+b)/2,w,.14,b-a);
+  for(let i=0;i<=Math.ceil((b-a)/.5);i++){
+    const z=-a-.05-(b-a-.1)*i/Math.ceil((b-a)/.5);
+    stage(30+Math.floor(6*(-z)/L));
+    box('oxide',x,H-.207,z,w,.134,.056);
+    box('red',x,H-.271,z,w,.014,.09);
+  }
+}
+function stone(x,y,z,w,h,d){
+  const t=.68+random()*.54, ring=[];
+  for(let j=0;j<6;j++){
+    let a=(j+random()*.7)*Math.PI/3;
+    ring.push([x+Math.cos(a)*w*(.4+random()*.2),y+Math.sin(a)*h*(.45+random()*.17),z+random()*.04]);
+  }
+  for(let j=0;j<6;j++){
+    let a=ring[j],b=ring[(j+1)%6];
+    face('stone',[a,b,[x+w*.11,y+h*.08,z+d/2]],t);
+    face('stone',[b,a,[x-w*.1,y,z-d/2]],t*.84);
+  }
+}
+function lamp(x,y,z){
+  lamps.push([x,y,z]);box('dark',x,y+.12,z,.05,.16,.05);
+  box('bulb',x,y,z,.115,.125,.115);
+}
+// Exposed primary frame and purlins. Increasing depth runs away from the street.
+const stations=[0,F,(F+Z)/2,Z,L];
+for(const side of [-1,1]){
+  const x=side*(X-.07);
+  for(const a of stations){
+    stage(1+stations.indexOf(a));
+    box('oxide',x,E/2,-a,.115,E,.115);
+    box('dark',x,.04,-a,.235,.08,.23);
+  }
+  stage(10);
+  for(const y of [H-.15,E-.07])box('oxide',x,y,-L/2,.115,.17,L);
+  for(let i=side===1?0:1;i<4;i++){
+    stage(20);
+    const f=i/4;
+    box('oxide',side*X*f,R-(R-E)*f-.035,-L/2,.06,.085,L+.68);
+  }
+  for(let i=0;i<=D.bays;i++){
+    stage(11+Math.round(8*i/D.bays));
+    const z=-L*i/D.bays;
+    beam('oxide',[0,R-.11,z],[side*(X+.13),E-.16,z],.068,.105);
+  }
+}
+for(const a of [0,F,Z,L]){
+  stage(6+[0,F,Z,L].indexOf(a));
+  box('oxide',0,H-.16,-a,W,.21,.12);
+  box('red',0,H-.26,-a,W,.022,.155);
+  box('oxide',0,(H-.2)/2,-a,.102,H-.2,.102);
+}
+stage(11);
+for(const a of [0,L]){
+  box('oxide',0,(R+H)/2,-a,.074,R-H,.075);
+  for(const y of [H+.055,H+.83,E-.05])box('oxide',0,y,-a,W,.06,.065);
+}
+stage(10);
+box('oxide',S,H-.14,-(F+Z)/2,.085,.18,Z-F);
+for(const a of [F,F+D.run,Z])box('oxide',S,H/2,-a,.084,H,.084);
+group=1;
+for(const s of [-1,1]){
+  // Staggered brick courses in the unfinished bays, replaced by the full wall.
+  for(let bay=0;bay<stations.length-1;bay++){
+    const a=stations[bay],b=stations[bay+1];
+    const courses=(s>0?[7,10,13,15]:[12,16,18,20])[bay];
+    for(let row=0;row<courses;row++){
+      stage(21+Math.floor(row/2),36);
+      box('brick',s*(X-.045),.09*(row+.5),-(a+b)/2,.115,.09,b-a);
+    }
+    const top=H-.29;
+    for(let j=0;j<5;j++){
+      const height=(top-.09*courses)/5;
+      stage(31+j,36);
+      box('brick',s*(X-.045),.09*courses+(j+.5)*height,-(a+b)/2,.115,height,b-a);
+    }
+  }
+  stage(36);
+  box('brick',s*(X-.045),(H-.29)/2,-L/2,.115,H-.29,L);
+  stage(41);
+  box('lime',s*(X-.01),(H-.29+E)/2,-L/2,.09,E-H+.29,L);
+  stage(0);
+  box('slab',s*(X-.11),.1,-L/2,.16,.2,L);
+}
+stage(28);
+box('brick',0,(H-.26)/2,-L,W,H-.26,.14);
+stage(41);
+box('lime',0,(E+H)/2,-L,W,E-H,.1);
+group=2;
+deck(0,0,F,W);deck(0,Z,L,W);deck((S+X)/2,F,Z,A);
+// Rail across the end of the void and along the side gallery.
+function rail(x,z,u,v){
+  const bays=Math.ceil(Math.hypot(u-x,v-z)/1.25);
+  for(let j=0;j<=bays;j++)box('oxide',x+(u-x)*j/bays,H+.48,z+(v-z)*j/bays,.034,.96,.034);
+  for(let dy of [.48,.96])beam('oxide',[x,H+dy,z],[u,H+dy,v],.034);
+}
+stage(48);
+rail(-X,-F,S-1,-F);rail(S,-F,S,-Z);rail(-X,-Z,S,-Z);
+group=3;
+for(let j=0;j<D.steps;j++){
+  stage(46+Math.floor(4*(1-j/D.steps)));
+  const z=-F-(j+.5)*tread;
+  box('wood',S-.5,H-j*rise-.035,z,.94,.07,tread+.02);
+  box('red',S-.5,H-j*rise-.09,z,.96,.043,.04);
+}
+for(const x of [S-.99,S-.02]){
+  stage(45);
+  beam('oxide',[x,H-.1,-F],[x,.06,-F-D.run],.065,.17);
+  stage(50);
+  beam('red',[x,H+.96,-F],[x,.96,-F-D.run],.046);
+  for(let j=0;j<=4;j++)box('oxide',x,H*(1-j/4)+.48,-F-D.run*j/4,.036,.96,.036);
+}
+// Corrugated upper gables and sheets. Each strip follows the roof slope.
+group=4;stage(42);
+function panel(m,x0,x1,y0,y1,z,peak=0){
+  const count=Math.ceil((x1-x0)/.08)*2;
+  function edge(i){
+    let f=i/count,x=x0+(x1-x0)*f;
+    return [x,y1+peak*(1-Math.abs(2*f-1)),z+(i%2)*.014];
+  }
+  for(let i=0;i<count;i++){
+    const a=edge(i),b=edge(i+1);
+    face(m,[[a[0],y0,a[2]],[b[0],y0,b[2]],b,a]);
+  }
+}
+for(let s of [-1,1])box('oxide',s*(X-.42),(H+E+.12)/2,.018,.073,E-H+.12,.076);
+for(let z of [.078,-L-.07])panel('milk',-X,X,H,E,z,R-E-.05);
+// Street gate and inset pedestrian leaf, hinged inward.
+stage(56);
+const door=.82;
+function gate(a,b){
+  panel('tin',a,b,.08,H-.24,.235);
+  for(let x of [a,b])box('oxide',x,(H-.17)/2,.25,.068,H-.15,.078);
+  for(let y of [.065,.78,H-.215])box('oxide',(a+b)/2,y,.25,b-a,.066,.078);
+}
+gate(.04,door);gate(door+D.gate,X);
+box('oxide',X/2,H-.21,.25,X,.085,.084);
+const leaf=[door,.255], end=[door+D.gate*.29,.255-D.gate*.95];
+for(let [x,z] of [leaf,end])box('oxide',x,(H-.2)/2,z,.057,H-.28,.057);
+for(let y of [.085,.8,H-.25])beam('oxide',[door,y,.255],[end[0],y,end[1]],.065);
+for(let j=0;j<28;j++){
+  let k=j/28;
+  box('tin',door+(end[0]-door)*k+.012*(j%2),(H-.2)/2,.255+(end[1]-.255)*k,.016,H-.32,D.gate/26,j%2?.86:1);
+}
+box('dark',end[0]+.036,1,end[1]+.08,.05,.15,.046);
+// Gabion baskets with a porous upper edge
+for(let i=0;i<5;i++){
+  stage(56+i);
+  let x=-X+(i+.5)*X/5;
+  for(let j=0;j<9;j++)for(let k=0;k<3;k++){
+    if(j>7&&random()<.56)continue;
+    stone(x+(k-1)*.208+.05*(random()-.5),.13+j*.239+random()*.07,.248,.285,.31,.425);
+  }
+  for(let z of [.018,.49]){
+    for(let j=0;j<=8;j++)box('wire',x-X/10+j*X/40,(H-.28)/2,z,.006,H-.28,.006);
+    for(let j=0;j<=24;j++)box('wire',x,j*(H-.28)/24,z,X/5,.005,.005);
+  }
+  for(let j=0;j<=12;j++)box('wire',x-X/10,j*(H-.3)/12,.25,.007,.007,.48);
+}
+group=5;
+for(const side of [-1,1]){
+  const slope=(R-E)/X;
+  for(let i=0;i<3;i++){
+    const a=[-.42,F,Z][i], b=[F,Z,L+.26][i], m=i===1?'milk':'tin';
+    const count=Math.ceil((b-a)/.105)*2;
+    function line(j){
+      let z=-a-(b-a)*j/count,y=R+.025+.023*(j%2);
+      return [[0,y,z],[side*(X+.17),y-(X+.17)*slope,z]];
+    }
+    for(let j=0;j<count;j++){
+      stage(43+i);
+      let [a1,a2]=line(j),[b1,b2]=line(j+1);
+      face(m,side===1?[a1,a2,b2,b1]:[a2,a1,b1,b2]);
+    }
+  }
+  stage(45);
+  beam('seam',[0,R+.03,.42],[side*(X+.17),E-.045,.42],.035,.052);
+}
+box('zinc',0,R+.069,-L/2,.17,.052,L+.86);
+group=6;stage(51);
+// Rear joinery. Dark recesses indicate openings whose outer faces are unseen.
+for(const x of [-2.28,-.99,.99,2.28]){
+  for(let y of [1.41,H+.86]){
+    box('glass',x,y,-L+.087,.91,1.04,.055);
+    for(let dx of [-.465,0,.465])box('wood',x+dx,y,-L+.15,.045,1.12,.07);
+    for(let dy of [-.54,.16,.54])box('ply',x,y+dy,-L+.15,.96,.048,.075);
+  }
+}
+stage(53);
+for(let j=0;j<=6;j++)box('wood',-X+.14,1.22,-Z+.55*j,.07,2.44,.07);
+box('wood',0,1.045,-L+.105,.95,2.09,.085);
+for(let j=-4;j<=4;j++)box('ply',j*.098,1.05,-L+.16,.066,1.96,.03);
+for(let j=0;j<=4;j++)box('wood',-X+.23,1.16,-Z+.86*j,.09,2.32,.102);
+for(let j=0;j<5;j++)box('ply',-X+.265,.19+j*.49,-Z+1.72,.46,.044,3.55);
+stage(55);
+for(let a of [1.5,L-1.52]){
+  lamp(.19,H-.54,-a);lamp(0,R-.59,-a);box('dark',0,R-.32,-a,.014,.52,.014);
+}
+group=7;stage(0);
+box('gravel',0,-.083,-L/2,W,.166,L+.08);
+box('slab',0,-.15,.81,W+.34,.22,1.58);
+for(let j=0;j<17;j++)box('slab',-X+W*(j+.5)/17,-.19,1.67,W/17-.011,.29,.29,.75+random()*.3);
+// Temporary site elements have their own lifetimes and share the Site layer.
+stage(0,21);
+for(const side of [-1,1])for(const a of stations){
+  const x=side*(X-.15);
+  box('slab',x,.055,-a,.46,.11,.46);
+  for(const offset of [-.12,.12])box('dark',x+offset,.27,-a,.018,.23,.018);
+}
+stage(0,38);
+for(let i=0;i<8;i++){
+  const x=.15+(i%4)*.14;
+  box('oxide',x,.06+Math.floor(i/4)*.125,-Z+.38,.12,.115,4.6);
+}
+stage(12,46);
+// Cross-braced work platform on the left, with a sloping access ladder.
+const inner=-X+.98,outer=-X+.23,platform=H-.68;
+for(const x of [inner,outer]){
+  for(let i=0;i<=4;i++){
+    const z=-F-i*(Z-F)/4;
+    box('seam',x,1.62,z,.052,3.24,.052);
+    if(i===4)break;
+    const end=z-(Z-F)/4;
+    for(const y of [.24,platform,platform+.86])beam('seam',[x,y,z],[x,y,end],.044);
+    beam('zinc',[x,.24,z],[x,platform,end],.032);
+    beam('zinc',[x,.24,end],[x,platform,z],.032);
+  }
+}
+for(let i=0;i<=4;i++)box('seam',(inner+outer)/2,platform,-F-i*(Z-F)/4,1,.065,.07);
+for(let i=0;i<4;i++)box('ply',outer+.08+.2*i,platform+.06,-(F+Z)/2,.192,.055,Z-F+.28,.82+.05*i);
+for(const dx of [-.24,.24])beam('wood',[outer+.4+dx,0,-F+1.21],[outer+.4+dx,platform+.68,-F-.14],.065);
+for(let j=1;j<=9;j++)box('ply',outer+.4,j*(platform+.68)/10,-F+1.21-j*.135,.5,.055,.064);
+// Stacked reclaimed boards and loose brick deliveries.
+stage(5,54);
+for(let j=0;j<12;j++)box('wood',-1.34+.2*(j%3),.033+.065*Math.floor(j/3),-F+.45+(j%4)*.085,.18,.06,3.65,.6+(j%5)*.12);
+stage(16,38);
+for(const z of [-1.42,-3.2]){
+  for(let i=0;i<5;i++)box('wood',1.84+i*.21,.07,z,.15,.14,.83);
+  for(let j=0;j<8;j++)for(let i=0;i<4;i++)for(let k=0;k<6;k++){
+    if(j===7&&i+k>5)continue;
+    box('brick',1.8+i*.244,.19+j*.093,z+(k-2.5)*.13,.235,.087,.118,.8+((j+i+k)%5)*.07);
+  }
+}
+group=8;stage(0);
+for(const s of [-1,1])box('context',s*(X+1.57),3.65,-L/2,3,7.3,L+.38);
+
+// End model
+// File render
+
+// Each triangle retains its layer, surface and local orientation.
+const rgb=m=>[palette[m]>>16,palette[m]>>8&255,palette[m]&255];
+function texture(T,name){
+  const c=document.createElement('canvas');c.width=c.height=512;
+  const ctx=c.getContext('2d');
+  ctx.fillStyle='#eeeeea';ctx.fillRect(0,0,512,512);
+  if(name==='brick'){
+    ctx.fillStyle='#dbd3c6';ctx.fillRect(0,0,512,512);
+    for(let j=0;j<16;j++)for(let i=-1;i<6;i++){
+      const k=.78+random()*.22;
+      ctx.fillStyle='rgb('+[255*k,130*k,88*k].join(',')+')';
+      ctx.fillRect((i+(j%2)*.5)*512/6,j*32,82,28);
+    }
+  }
+  for(let j=0;j<36000;j++){
+    const wood=name==='wood'||name==='ply';
+    ctx.fillStyle=random()<.5?'rgba(255,247,217,.105)':'rgba(33,22,17,.095)';
+    ctx.fillRect(random()*512,random()*512,wood?random()*36:2,wood?1:2);
+  }
+  const map=new T.CanvasTexture(c);map.wrapS=map.wrapT=T.RepeatWrapping;
+  map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;return map;
+}
+function visible({g,from,until},step){
+  return show[g]&&step>=from&&step<until;
+}
+function webgl(T){
+  const renderer=new T.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+  const scene=new T.Scene(),cam=new T.PerspectiveCamera(),sun=new T.DirectionalLight(0xfff3db,2.15);
+  const sky=new T.HemisphereLight(0xfffdfa,0xc2b8ad,2.04);
+  sun.position.set(-6,14,1);sun.target.position.set(0,0,-L/2);
+  Object.assign(sun.shadow.camera,{left:-12,right:12,bottom:-12,top:12,near:.5,far:40});
+  sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(2048,2048);
+  sun.castShadow=true;sun.shadow.normalBias=.014;sun.shadow.bias=-.00025;
+  scene.add(sun,sun.target,sky);
+  const mats={}, batches=new Map();
+  for(const {g,m,p,n,t,from,until} of parts){
+    const key=[g,m,from,until].join('/');
+    if(!batches.has(key))batches.set(key,{g,m,from,until,pos:[],norm:[],uv:[],colors:[]});
+    const b=batches.get(key);
+    for(let i=2;i<p.length;i++)for(const v of [p[0],p[i-1],p[i]]){
+      b.pos.push(...v);b.norm.push(...n);
+      const [x,y,z]=v;
+      b.uv.push((Math.abs(n[0])>.7?z:x)/1.44,(Math.abs(n[1])>.7?z:y)/1.44);
+      const shade=t*(y<.06&&m!=='gravel'?.8:1);b.colors.push(shade,shade,shade);
+    }
+  }
+  const meshes=[];
+  for(const b of batches.values()){
+    const {m,g}=b, geometry=new T.BufferGeometry();
+    for(let [key,val,k] of [['position',b.pos,3],['normal',b.norm,3],['uv',b.uv,2],['color',b.colors,3]])
+      geometry.setAttribute(key,new T.Float32BufferAttribute(val,k));
+    const metal=['oxide','red','tin','zinc','seam','dark','wire'].includes(m);
+    const mapped=['brick','slab','gravel','wood','ply','lime','stone'].includes(m);
+    if(!mats[m])mats[m]=new T.MeshStandardMaterial({color:m==='brick'?0xffffff:palette[m],
+      vertexColors:true,side:T.DoubleSide,map:mapped?texture(T,m):null,
+      metalness:metal?.23:0,roughness:metal?.46:.89,transparent:m==='milk',opacity:m==='milk'?.59:1,depthWrite:m!=='milk'});
+    const mesh=new T.Mesh(geometry,mats[m]);mesh.castShadow=m!=='milk'&&m!=='wire';
+    mesh.receiveShadow=true;mesh.userData={g,from:b.from,until:b.until};scene.add(mesh);meshes.push(mesh);
+  }
+  const lights=lamps.map(a=>{const l=new T.PointLight(0xffac4a,0,7,1.6);l.position.set(...a);scene.add(l);return l});
+  const plane=new T.Mesh(new T.PlaneGeometry(100,100),new T.ShadowMaterial({opacity:.135}));
+  plane.rotation.x=-Math.PI/2;plane.position.y=-.34;plane.receiveShadow=true;scene.add(plane);
+  function draw({eye,target,fov,w,h,step=60}){
+    renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=fov;cam.near=.033;cam.far=140;
+    cam.position.set(...eye);cam.lookAt(...target);cam.updateProjectionMatrix();
+    for(const o of meshes)o.visible=visible(o.userData,step);
+    sky.intensity=night?.49:2.04;sun.intensity=night?.42:2.15;
+    for(const l of lights)l.intensity=step>=55&&night&&show[6]?22:0;
+    mats.bulb.emissive.setHex(night?0xffbd63:0x382317);
+    mats.milk.emissive.setHex(step>=55&&night&&show[6]?0x89521e:0x000000);
+    renderer.render(scene,cam);
+  }
+  return {canvas:renderer.domElement,draw};
+}
+// Software preview for environments without WebGL or network access.
+function software(){
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  const ordered=parts.slice().sort((a,b)=>Number(a.m==='milk')-Number(b.m==='milk'));
+  function draw({eye,target,fov,w,h,step=60}){
+    const scale=Math.min(1,1150/w,920/h);
+    w=canvas.width=Math.round(w*scale);h=canvas.height=Math.round(h*scale);
+    const frame=ctx.createImageData(w,h),data=frame.data,zbuf=new Float32Array(w*h);
+    const f=unit(sub(target,eye)),right=unit(cross(f,[0,1,0])),up=cross(right,f),k=h/2/Math.tan(fov*Math.PI/360);
+    function project(v){
+      const a=sub(v,eye);return [dot(a,right),dot(a,up),dot(a,f)];
+    }
+    for(const part of ordered){
+      if(!visible(part,step))continue;
+      const {m,n,p,t}=part;
+      let q=p.map(project),r=[];
+      for(let i=0;i<q.length;i++){
+        let a=q[i],b=q[(i+1)%q.length];
+        if(a[2]>=.04)r.push(a);
+        if((a[2]<.04)!==(b[2]<.04))r.push(add(a,mul(sub(b,a),(.04-a[2])/(b[2]-a[2]))));
+      }
+      if(r.length<3)continue;
+      let pts=r.map(([x,y,z])=>[w*.5+k*x/z,h*.5-k*y/z,1/z]);
+      const light=t*(.74+.3*Math.max(0,dot(n,[-.56,.74,.39]))+.076*n[1]);
+      const translucent=m==='milk';
+      let col=mul(rgb(m),light);
+      if(night)col=step>=55&&show[6]&&(translucent||m==='bulb')?mul([255,178,75],light):mul(col,.54);
+      for(let j=2;j<pts.length;j++){
+        const [ax,ay,az]=pts[0],[bx,by,bz]=pts[j-1],[cx,cy,cz]=pts[j];
+        const den=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy);
+        if(Math.abs(den)<.00001)continue;
+        const l=Math.max(0,Math.ceil(Math.min(ax,bx,cx))),u=Math.min(w-1,Math.max(ax,bx,cx)),
+          b=Math.max(0,Math.ceil(Math.min(ay,by,cy))),v=Math.min(h-1,Math.max(ay,by,cy));
+        for(let y=b;y<=v;y++)for(let x=l;x<=u;x++){
+          const s=((by-cy)*(x-cx)+(cx-bx)*(y-cy))/den;
+          if(s<0||s>1)continue;
+          const e=((cy-ay)*(x-cx)+(ax-cx)*(y-cy))/den;
+          if(e<0||s+e>1)continue;
+          const depth=az*s+bz*e+cz*(1-s-e),idx=y*w+x;
+          if(depth<=zbuf[idx])continue;
+          zbuf[idx]=depth;
+          let a=translucent&&data[idx*4+3]?(night?.8:.69):1;
+          if(m==='brick'||(step>=55&&night&&translucent&&show[6])){
+            const py=eye[1]+(f[1]+right[1]*(x-w/2)/k+up[1]*(h/2-y)/k)/depth;
+            const axis=Math.abs(n[0])>.7?2:0;
+            const px=eye[axis]+(f[axis]+right[axis]*(x-w/2)/k+up[axis]*(h/2-y)/k)/depth;
+            if(m==='brick'){
+              const row=Math.floor(py/.09);
+              const u=px/.245+row*.5;
+              if(py/.09-row<.1||u-Math.floor(u)<.035)a=.52;
+            }else{
+              const glow=Math.exp(-Math.abs(px)*1.25-Math.abs(py-4.7)*.64);
+              col=mul([255,172+66*glow,80+90*glow],light+.33*glow);
+            }
+          }
+          for(let i=0;i<3;i++)data[idx*4+i]=col[i]*a+(m==='brick'?160:data[idx*4+i])*(1-a);
+          data[idx*4+3]=255;
+        }
+      }
+    }
+    ctx.putImageData(frame,0,0);
+  }
+  return {canvas,draw};
+}
+
+// End render
+// File drawings
+
+function drawing(i){
+  const paths=[],textSize=.29;
+  const line=(x,y,u,v,c='currentColor',width=.035)=>paths.push('<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+width+'"/>');
+  const rect=(x,y,w,h,c='none')=>paths.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" stroke="currentColor" stroke-width=".035"/>');
+  const label=(x,y,s)=>paths.push('<text font-family="monospace" font-size="'+textSize+'" x="'+x+'" y="'+y+'" text-anchor="middle" fill="currentColor">'+s+'</text>');
+  const accent='var(--accent)',fill='#bf62452b';
+  if(i<2){
+    rect(-X,0,W,L);
+    if(i===1){
+      rect(-X,0,W,B,fill);rect(-X,L-F,W,F,fill);rect(S,B,A,Z-F,fill);
+      label(0,B/2,'REAR DECK');label(0,L-F/2,'FRONT DECK');label(-.6,L/2,'OPEN BELOW');
+    }else{
+      rect(-X,B,.46,3.55,fill);label(-.55,L/2,'GROUND');
+      rect(-X,L-.18,X,.4,fill);
+      line(0,L,door,L,accent,.1);line(door+D.gate,L,X,L,accent,.1);
+      line(door,L,door+D.gate*.29,L-.95*D.gate,accent,.07);
+    }
+    rect(S-1,L-F-D.run,1,D.run);
+    for(let j=1;j<D.steps;j++)line(S-1,L-F-j*tread,S,L-F-j*tread);
+    for(let a of stations)for(let s of [-1,1])rect(s*(X-.07)-.07,L-a-.07,.14,.14,accent);
+    for(let a of [0,F,Z,L])rect(-.065,L-a-.065,.13,.13,accent);
+    label(0,-.42,W+' m');label(0,L+.75,'STREET');label(X+1,L/2,L+' m');
+  }else if(i===2){
+    rect(-X,0,W,E);rect(-X,0,X,H-.2,fill);rect(0,0,X,H-.2);
+    for(let x of [door,door+D.gate])line(x,0,x,H-.2);
+    for(let y of [H,H+.83,E-.05])line(-X,y,X,y,accent,.06);
+    line(0,0,0,R,accent,.07);
+    for(let s of [-1,1])line(0,R,s*(X+.17),E-.055,accent,.085);
+    label(X+1,R-.1,R+' m');label(X+1,H,H+' m');label(0,-.52,W+' m');
+  }else{
+    rect(0,0,L,R);rect(0,H-.16,F,.16,fill);rect(Z,H-.16,B,.16,fill);
+    for(let a of stations)line(a,0,a,E,accent,.08);
+    line(0,E,L,E,accent,.06);line(0,H,L,H,accent);
+    for(let j=0;j<D.steps;j++){
+      const x=F+j*tread,y=H-j*rise;
+      line(x,y,x+tread,y);line(x+tread,y,x+tread,y-rise);
+    }
+    label(F/2,H+.55,F+' m');label(L-B/2,H+.55,B+' m');label(L/2,-.6,L+' m');label(L+1,E,E+' m');
+  }
+  const bounds=i<2?[-X-1.8,-1,W+3.6,L+2.25]:i===2?[-X-1.8,-1,W+3.6,R+2]:[-1,-1,L+3,R+2];
+  return '<svg viewBox="'+bounds.join(' ')+'">'+paths.join('').replace(/<text /g,i<2?'<text ':'<text transform="scale(1,-1)" ').replace(/y="([^"]+)" text-anchor/g,(_,s)=>'y="'+(i<2?s:-Number(s))+'" text-anchor').replace(/^([\s\S]*)$/,s=>i<2?s:'<g transform="translate(0,'+R+') scale(1,-1)">'+s+'</g>')+'</svg>';
+}
+// End drawings
+// File control
+
+// Orbit and walk cameras share one coordinate system.
+const $=id=>document.getElementById(id);
+const modes=[
+ ['Orbit','Exterior study',[12,11,11],[0,2.45,-6],45,[]],
+ ['Street','Front elevation',[0,1.6,9],[0,2.8,0],47,[]],
+ ['Frame','Steel structure',[-15,10,9],[0,2.6,-6.6],40,[1,2,3,4,5,6]],
+ ['Cutaway','Mezzanines & gallery',[-11,16,6],[0,1.4,-6.6],51,[1,4,5]],
+ ['Ground','Ground floor',[-1.2,1.58,-4.3],[.6,2.35,-12],76,[]],
+ ['Upper','Rear mezzanine',[-1.35,H+1.5,-L+1.8],[0,2.65,-3],68,[]],
+ ['Walk','Entrance walk',[door+D.gate*.7,1.6,1.5],[door+D.gate*.7,1.6,-2],71,[]]
+];
+const sheets=['Ground','Upper','Elevation','Section'];
+let matchFront=false;
+let mode=0,plan=-1,night=false,show=[],eye,target,fov,renderer,pending=false;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const surface=$('viewport');
+// Time, X, depth into the lot, continuous heading and pitch in degrees.
+// Keep the camera right of the gate leaf and pass the central column on the left.
+const entrance=door+D.gate*.68, stairX=S-.5, galleryX=S+A*.48, foot=F+D.run;
+const route=[
+  [0, entrance,-3.6, -9, 14],
+  [2, entrance,-1.4, 0, 1],
+  [4, entrance, .95, -9,-3],
+  [6, .45, F-1.1, -35,-1],
+  [8,-.92, F-.18, -6, 5],
+  [10,-1.3, F+1.6, 10,20],
+  [12,-1.18,foot-.43, 38,14],
+  [14,-.34,foot+.95,108, 2],
+  [16,1.03,foot+1.35,154, 3],
+  [17.5,stairX,foot+.86,180,12],
+  [18.5,stairX,foot,180,17],
+  [23,stairX,F,180,-4],
+  [24,stairX,F-.85,199,-3],
+  [26,stairX,F-1.34,265, 2],
+  [28,galleryX,F-.95,322,-9],
+  [30,galleryX,F+.55,352,-4],
+  [33,galleryX,(F+Z)/2,330,-16],
+  [35,galleryX,Z-1.33,351,-4],
+  [37,galleryX,Z+.74,312, 1],
+  [39,1.12,Z+B*.52,259,-3],
+  [41,-.57,Z+B*.53,209,-12],
+  [43,-1.35,Z+B*.40,171,-11],
+  [45,-1.35,Z+B*.40,171, 5]
+];
+const stops=[[0,'Street entrance'],[3.4,'Through the gate'],[7.8,'Double-height space'],
+  [14,'Staircase'],[23,'Front mezzanine'],[29,'Side gallery'],[37,'Rear mezzanine']];
+const duration=route.at(-1)[0], radians=Math.PI/180;
+// Monotone cubic interpolation keeps corners within the clear width of the
+// stairs and gallery. The heading is continuous through each camera turn.
+function routeAt(time){
+  const i=clamp(route.findIndex(row=>row[0]>=time)-1,0,route.length-2);
+  const a=route[i],b=route[i+1],span=b[0]-a[0],u=(time-a[0])/span;
+  function tangent(j,k){
+    if(!j||j===route.length-1)return 0;
+    const l=route[j-1],c=route[j],r=route[j+1];
+    const before=(c[k]-l[k])/(c[0]-l[0]),after=(r[k]-c[k])/(r[0]-c[0]);
+    return before*after<=0?0:2*before*after/(before+after);
+  }
+  const [x,depth,yaw,pitch]=[1,2,3,4].map(k=>
+    a[k]+(b[k]-a[k])*u*u*(3-2*u)+span*u*(1-u)*((1-u)*tangent(i,k)-u*tangent(i+1,k)));
+  const floor=time<18.5?0:time>=23?H:H*(foot-depth)/D.run;
+  return {eye:[x,1.6+floor,-depth],yaw:yaw*radians,pitch:pitch*radians};
+}
+const seek=$('seek'),play=$('play'),tourButton=$('tour');
+let touring=false,playing=false,elapsed=0,previous=0,frame=0,returnMode=0;
+let pan=0,tilt=0;
+seek.max=duration;
+function tourPose(){
+  const pose=routeAt(elapsed),yaw=pose.yaw+pan,pitch=clamp(pose.pitch+tilt,-1.53,1.53);
+  eye=pose.eye;
+  target=add(eye,[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)]);
+  seek.value=elapsed;
+  const clock=t=>'0:'+String(Math.floor(t)).padStart(2,'0');
+  $('time').textContent=clock(elapsed)+' / '+clock(duration);
+  $('caption').textContent=stops.findLast(([t])=>elapsed>=t)[1];
+  invalidate();
+}
+function tourTick(now){
+  if(!playing)return;
+  // A background tab or a slow first WebGL frame should not skip a room.
+  const dt=clamp((now-previous)/1000,0,.2);
+  previous=now;
+  elapsed=Math.min(duration,elapsed+dt*Number($('speed').value));
+  pan*=Math.exp(-dt*3);tilt*=Math.exp(-dt*3);
+  tourPose();
+  if(elapsed>=duration)setPlaying(false);
+  else frame=requestAnimationFrame(tourTick);
+}
+function setPlaying(on){
+  cancelAnimationFrame(frame);
+  playing=on;
+  if(on){
+    if(elapsed>=duration){elapsed=pan=tilt=0;tourPose()}
+    previous=performance.now();frame=requestAnimationFrame(tourTick);
+  }
+  play.textContent=on?'Pause':elapsed>=duration?'Replay':'Resume';
+  $('tip').textContent=on?'Drag to pause and look around':'Drag to look · WASD to walk';
+}
+function stopTour(){
+  if(!touring)return;
+  setPlaying(false);touring=false;
+}
+function walkHere(){
+  stopTour();sync();
+  $('caption').textContent='Free walk';
+}
+function startTour(){
+  returnMode=mode;
+  select(6);
+  if(localPhoto)$('clear').click();
+  touring=true;elapsed=pan=tilt=0;
+  sync();tourPose();setPlaying(true);
+}
+button('tour',startTour);
+button('play',()=>setPlaying(!playing));
+button('takeover',walkHere);
+button('exitTour',()=>select(returnMode));
+seek.oninput=()=>{
+  elapsed=Number(seek.value);pan=tilt=0;
+  setPlaying(false);tourPose();
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)setPlaying(false)});
+
+// The construction study shares the orbit controls and a fixed camera position
+// across all stages, so the same detail can be compared at different times.
+const buildButton=$('construction'),progress=$('progress');
+const milestones=['Footings','Steel columns & beams','Roof frame','Brickwork & scaffolding',
+  'Mezzanines','Roof & staircase','SubtleFoundry'];
+const finalStep=60;
+let building=false,buildStep=30,buildTimer=null;
+function displayStep(value){
+  buildStep=clamp(value,0,finalStep);
+  progress.value=buildStep;
+  const milestone=Math.floor(buildStep/10);
+  const label=milestones[milestone];
+  $('counter').textContent='Construction · 0'+(milestone+1)+' / 07';
+  $('caption').textContent=label;
+  progress.setAttribute('aria-valuetext',label+' · '+Math.round(buildStep/finalStep*100)+'%');
+  $('backStage').disabled=buildStep===0;
+  $('nextStage').disabled=buildStep===finalStep;
+  $('buildPlay').textContent=buildTimer?'Pause':buildStep===finalStep?'Replay':'Play';
+  invalidate();
+}
+function pauseBuild(){
+  clearInterval(buildTimer);buildTimer=null;
+  if(building)displayStep(buildStep);
+}
+function stopBuild(){
+  pauseBuild();building=false;
+}
+function openBuild(){
+  if(localPhoto)$('clear').click();
+  select(0);
+  building=true;
+  eye=[10,10,12];target=[0,.88,-L*.43];fov=46;
+  sync();
+}
+button('construction',()=>building?select(0):openBuild());
+button('buildPlay',()=>{
+  if(buildTimer){pauseBuild();return}
+  if(buildStep===finalStep)displayStep(0);
+  buildTimer=setInterval(()=>{
+    displayStep(buildStep+1);
+    if(buildStep===finalStep)pauseBuild();
+  },350);
+  displayStep(buildStep);
+});
+button('backStage',()=>{pauseBuild();displayStep(10*Math.floor((buildStep-1)/10))});
+button('nextStage',()=>{pauseBuild();displayStep(10*Math.ceil((buildStep+1)/10))});
+progress.oninput=()=>{
+  const value=Number(progress.value);
+  pauseBuild();displayStep(value);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&building)pauseBuild()});
+
+function render(){
+  pending=false;
+  if(!renderer||plan>=0)return;
+  const w=Math.max(1,surface.clientWidth),h=Math.max(1,surface.clientHeight);
+  const portrait=mode<4?Math.max(1,(mode===1?1.15:1.12)*h/w):1;
+  const pos=add(target,mul(sub(eye,target),portrait));
+  const fit=matchFront?Math.atan(Math.tan(fov*Math.PI/360)*h/Math.min(h,w/0.5625))*360/Math.PI:fov;
+  renderer.draw({eye:matchFront?eye:pos,target,fov:fit,w,h,step:building?buildStep:finalStep});
+}
+function invalidate(){if(!pending){pending=true;requestAnimationFrame(render)}}
+function button(id,fn){$(id).onclick=fn}
+function panelsOff(){$('menu').hidden=$('list').hidden=true}
+function sync(){
+  const sheet=plan>=0;
+  $('sheet').hidden=!sheet;surface.hidden=sheet;
+  $('zoom').hidden=sheet;$('pad').hidden=mode!==6||sheet||touring;
+  tourButton.hidden=buildButton.hidden=touring||sheet;
+  $('constructionBar').hidden=!building;
+  document.body.classList.toggle('building',building);
+  buildButton.setAttribute('aria-pressed',String(building));
+  document.body.classList.toggle('inside',mode>=4&&!sheet);
+  $('transport').hidden=!touring;
+  $('nav').hidden=touring;
+  $('strip').classList.toggle('inside',mode>=4&&!sheet);
+  $('layers').disabled=sheet;
+  $('plans').textContent=sheet?'Return to model':'Drawings';
+  $('counter').textContent=(sheet?'Drawing 0'+(plan+1)+' / 04':'View 0'+(mode+1)+' / 07');
+  $('caption').textContent=sheet?sheets[plan]+' · Estimated metres':modes[mode][1];
+  $('tip').textContent=sheet?'Schematic geometry':mode===6?'Drag to look · WASD or arrows to move':mode>=4?'Drag to look · Scroll to zoom':'Drag to orbit · Scroll to zoom';
+  if(building){
+    displayStep(buildStep);
+    $('tip').textContent='Drag to orbit · Slide to change stage';
+  }
+  if(touring)$('counter').textContent='Interior walkthrough';
+  const nav=$('nav');nav.replaceChildren();
+  const tabs=sheet?[...sheets,'3D']:modes.map(m=>m[0]);
+  tabs.forEach((s,i)=>{
+    const b=document.createElement('button');b.textContent=s;b.setAttribute('aria-pressed',String(!building&&i===(sheet?plan:mode)));
+    b.onclick=()=>sheet&&i<4?openPlan(i):select(sheet?mode:i);nav.append(b);
+  });
+  nav.append(tourButton,buildButton);
+  $('list').innerHTML='<small>Visible elements</small>';
+  layers.forEach((s,i)=>{
+    const row=document.createElement('label');row.className='row';row.textContent=s;
+    const input=document.createElement('input');input.type='checkbox';input.checked=show[i];
+    input.onchange=()=>{show[i]=input.checked;invalidate()};row.append(input);$('list').append(row);
+  });
+  invalidate();
+}
+function openPlan(i){
+  stopBuild();stopTour();down.clear();panelsOff();plan=i;$('sheet').innerHTML=drawing(i);sync();
+}
+function select(i){
+  stopBuild();stopTour();down.clear();matchFront=false;panelsOff();plan=-1;mode=i;
+  const a=modes[i];eye=a[2].slice();target=a[3].slice();fov=a[4];
+  show=layers.map((_,j)=>j!==8&&!a[5].includes(j));sync();
+}
+button('light',()=>{
+  night=!night;document.body.classList.toggle('night',night);$('light').textContent=night?'Daylight':'Evening';invalidate();
+});
+button('plans',()=>plan<0?openPlan(0):select(mode));
+button('layers',()=>{$('menu').hidden=true;$('list').hidden=!$('list').hidden});
+button('tools',()=>{$('list').hidden=true;$('menu').hidden=!$('menu').hidden});
+$('info').textContent='Estimated footprint '+W+' × '+L+' m. Deck '+H+' m. Ridge '+R+' m. Each view resets layer visibility.';
+button('load',()=>$('file').click());
+let localPhoto='';
+button('clear',()=>{URL.revokeObjectURL(localPhoto);$('photo').hidden=$('blend').hidden=true;$('file').value='';localPhoto=''});
+$('file').onchange=()=>{
+  const f=$('file').files[0];if(!f)return;
+  if(touring||plan>=0)select(mode);
+  if(/^(front|20261019_172934)\.jpg$/i.test(f.name)){
+    select(1);matchFront=true;eye=[0,1.6,10];target=[0,2.44,0];fov=67;
+    if(!night)$('light').click();
+    $('menu').hidden=false;
+  }
+  URL.revokeObjectURL(localPhoto);localPhoto=URL.createObjectURL(f);
+  $('photo').src=localPhoto;$('photo').hidden=$('blend').hidden=false;
+};
+$('alpha').oninput=()=>{$('photo').style.opacity=Number($('alpha').value)/100};
+function zoom(n){
+  if(mode>=4)fov=clamp(fov*n,25,104);
+  else{
+    const d=sub(eye,target);
+    eye=add(target,mul(unit(d),clamp(Math.hypot(...d)*n,.7,52)));
+  }
+  invalidate();
+}
+button('plus',()=>zoom(.84));button('minus',()=>zoom(1.19));button('reset',()=>{if(touring){pan=tilt=0;fov=modes[6][4];tourPose()}else if(building)openBuild();else select(mode)});
+const pointers=new Map();
+function distance(){
+  const [a,b]=Array.from(pointers.values());return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));
+}
+surface.onpointerdown=e=>{
+  panelsOff();surface.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);
+};
+surface.onlostpointercapture=surface.onpointercancel=surface.onpointerup=e=>{pointers.delete(e.pointerId)};
+surface.onpointermove=e=>{
+  if(!pointers.has(e.pointerId))return;
+  const old=pointers.get(e.pointerId),before=pointers.size===2?distance():0;
+  pointers.set(e.pointerId,e);
+  if(before){zoom(before/distance());return}
+  const orbit=mode<4,v=orbit?sub(eye,target):sub(target,eye);
+  const dx=e.x-old.x,dy=e.y-old.y;
+  if(touring){
+    if(playing)setPlaying(false);
+    pan+=dx*.006;
+    const pitch=routeAt(elapsed).pitch;
+    tilt=clamp(tilt-dy*.006,-1.53-pitch,1.53-pitch);
+    tourPose();return;
+  }
+  if(mode!==6&&(e.shiftKey||e.buttons===2)){
+    const right=unit(cross(unit(sub(target,eye)),[0,1,0]));
+    const shift=mul(add(mul(right,-dx),[0,dy,0]),Math.hypot(...v)*.0014);
+    eye=add(eye,shift);target=add(target,shift);invalidate();return;
+  }
+  const a=Math.atan2(v[0],v[2])-dx*.006;
+  const b=clamp(Math.asin(v[1]/Math.hypot(...v))+dy*(orbit?.006:-.006),-1.53,1.53);
+  const d=mul([Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)],Math.hypot(...v));
+  if(orbit)eye=add(target,d);else target=add(eye,d);
+  invalidate();
+};
+surface.oncontextmenu=e=>e.preventDefault();
+surface.onwheel=e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY,-150,150)*.0013))};
+function move(key,step){
+  if(mode!==6||plan>=0)return;
+  let v=sub(target,eye),f=unit([v[0],0,v[2]]),r=cross(f,[0,1,0]);
+  let delta=mul(({w:f,s:mul(f,-1),a:mul(r,-1),d:r})[key],step);
+  const [x,,z]=add(eye,delta),a=-z;
+  const upper=eye[1]>H+1.48;
+  const stair=x>S-1&&x<S&&a>F&&a<F+D.run;
+  if(Math.abs(x)>X-.21||a>L-.27||a< -3.8)return;
+  if(a>-.42&&a<.85&&(x<door+.4||x>door+D.gate-.1))return;
+  if(upper&&a>F&&a<Z&&x<S&&!stair)return;
+  let y=1.6;
+  if(stair)y+=H*(1-(a-F)/D.run);
+  else if(upper)y+=H;
+  if(Math.abs(y-eye[1])>.33)return;
+  eye=[x,y,z];target=add(eye,v);invalidate();
+}
+const down=new Set();
+let stamp=0;
+function tick(now){
+  if(!down.size)return;
+  const ds=clamp((now-stamp)*.002,0,.18);stamp=now;
+  for(const key of down)move(key,ds);
+  requestAnimationFrame(tick);
+}
+function press(k){
+  if(touring)walkHere();
+  if(!down.size){stamp=performance.now();requestAnimationFrame(tick)}
+  if(!down.has(k))move(k,.07);down.add(k);
+}
+function keyOf(e){return ({ArrowUp:'w',ArrowDown:'s',ArrowRight:'d',ArrowLeft:'a'})[e.key]||e.key.toLowerCase()}
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(touring&&$('menu').hidden&&$('list').hidden)select(returnMode);
+    else if(building&&$('menu').hidden&&$('list').hidden)select(0);
+    else panelsOff();
+    return;
+  }
+  if(e.target.matches('input,select')&&e.key.startsWith('Arrow'))return;
+  if(touring&&e.code==='Space'&&!e.target.matches('button')){
+    e.preventDefault();if(!e.repeat)setPlaying(!playing);return;
+  }
+  const k=keyOf(e);
+  if(mode===6&&plan<0&&!$('source').open&&['w','a','s','d'].includes(k)){e.preventDefault();press(k)}
+});
+window.addEventListener('keyup',e=>down.delete(keyOf(e)));
+window.addEventListener('blur',()=>down.clear());
+document.querySelectorAll('[data-k]').forEach(b=>{
+  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);press(b.dataset.k)};
+  b.onlostpointercapture=b.onpointercancel=b.onpointerup=()=>down.delete(b.dataset.k);
+});
+window.addEventListener('resize',invalidate);
+function mount(view,label){
+  renderer=view;surface.replaceChildren(view.canvas);$('engine').textContent=label;render();
+}
+select(0);
+mount(software(),'Software preview · loading Three.js');
+async function start(){
+  try{
+    const T=await import('https://cdn.jsdelivr.net/npm/three@0.177.0/build/three.module.js');
+    const view=webgl(T);mount(view,'Three.js · WebGL 2');
+    view.canvas.addEventListener('webglcontextlost',()=>mount(software(),'Software preview · context lost'));
+  }catch(err){
+    console.warn('Three.js unavailable',err);
+    mount(software(),'Software preview · WebGL or module unavailable');
+  }
+}
+start();
+const params=new URLSearchParams(location.search);
+if(params.get('construction')==='1')openBuild();
+else if(params.get('tour')==='1')startTour();
+
+// End control
+for(const key of ["model","render","drawings","control"]){bundle[key]=ownScript.split("// File "+key+"\n")[1].split("\n// End "+key)[0]}
+
+// ZIP32, stored entries with local headers and a central directory.
+function archive(files){
+  const out=[],cd=[],enc=new TextEncoder();
+  const put=(b,x,count=4)=>{for(let j=0;j<count;j++)b.push((x>>>(j*8))&255)};
+  for(const [path,content] of Object.entries(files)){
+    const name=enc.encode(path),bytes=enc.encode(content),offset=out.length;
+    let crc=-1;
+    for(const a of bytes){crc^=a;for(let i=0;i<8;i++)crc=crc>>>1^((crc&1)?0xedb88320:0)}
+    const common=[20,0,0,8,0,0,0,0,33,0];
+    put(common,~crc);put(common,bytes.length);put(common,bytes.length);
+    put(common,name.length,2);put(common,0,2);
+    put(out,0x04034b50);out.push(...common,...name);
+    for(const a of bytes)out.push(a);
+    put(cd,0x02014b50);put(cd,20,2);cd.push(...common);
+    put(cd,0,4);put(cd,0,2);put(cd,0);put(cd,offset);cd.push(...name);
+  }
+  const offset=out.length;out.push(...cd);
+  put(out,0x06054b50);put(out,0);
+  for(let i=0;i<2;i++)put(out,Object.keys(files).length,2);
+  put(out,cd.length);put(out,offset);put(out,0,2);
+  return new Uint8Array(out);
+}
+function download(data,type,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));
+  a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+async function saveProject(dir,files){
+  // Check all target paths before writing anything. Existing files are never replaced.
+  const jobs=[];
+  for(const [path,body] of Object.entries(files)){
+    let parent=dir;const names=path.split('/'),name=names.pop();
+    for(const folder of names)parent=await parent.getDirectoryHandle(folder,{create:true});
+    try{
+      const handle=await parent.getFileHandle(name);
+      if(await (await handle.getFile()).text()===body)continue;
+      throw Error('Existing file differs: '+path+'. Nothing was overwritten.');
+    }catch(e){if(e.name!=='NotFoundError')throw e}
+    jobs.push({parent,name,body});
+  }
+  for(const {parent,name,body} of jobs){
+    const file=await parent.getFileHandle(name,{create:true});
+    if((await file.getFile()).size>0)throw Error('File changed during export: '+name);
+    const stream=await file.createWritable();await stream.write(body);await stream.close();
+    if((await (await file.getFile()).text())!==body)throw Error('Failed verification: '+name);
+  }
+  return jobs.length;
+}
+function project(){
+  const files={...buildProject(bundle),'SubtleFoundry.html':original};
+  return Object.fromEntries(Object.entries(files).map(([path,data])=>['viewer/'+path,data]));
+}
+button('export',()=>{
+  panelsOff();$('code').value=original;$('source').showModal();
+});
+button('close',()=>$('source').close());
+button('save',()=>download(original,'text/html;charset=utf-8','SubtleFoundry.html'));
+button('zip',()=>download(archive(project()),'application/zip','SubtleFoundry-project.zip'));
+button('copy',()=>{$('code').focus();$('code').select();$('status').textContent='Copy the selected text into SubtleFoundry.html.'});
+button('folder',async()=>{
+  const status=$('status');
+  if(!window.showDirectoryPicker||window!==window.top){
+    status.textContent='Open the saved HTML directly in Chrome or Edge to select a folder. You can also extract the ZIP into SubtleFoundry.';return;
+  }
+  try{
+    const dir=await window.showDirectoryPicker({mode:'readwrite'});
+    status.textContent='Checking files…';
+    const count=await saveProject(dir,project());
+    status.textContent=count+' files written in '+dir.name+'/viewer. Open SubtleFoundry.html or run npm install and npm run dev.';
+  }catch(e){status.textContent=e.name==='AbortError'?'Cancelled':e.message}
+});
+
+})();</script></body></html>
