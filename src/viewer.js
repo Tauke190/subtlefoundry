@@ -1,4 +1,4 @@
-import {D,W,L,H,E,R,F,B,A,X,Z,S,rise,tread,palette,layers,parts,lamps,random,add,sub,mul,cross,unit,dot,stations,door} from './model.js';
+import {D,W,L,H,E,R,F,B,A,X,Z,S,rise,tread,stair,palette,layers,parts,lamps,random,add,sub,mul,cross,unit,dot,stations,door} from './model.js';
 import {drawing} from './drawings.js';
 import {createRenderers} from './renderer.js';
 export function boot(loadThree){
@@ -22,22 +22,35 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const surface=$('viewport');
 // Time, X, depth into the lot, continuous heading and pitch in degrees.
 // Keep the camera right of the gate leaf and pass the central column on the left.
-const entrance=door+D.gate*.68, stairX=S-.5, galleryX=S+A*.48, foot=F+D.run;
+const entrance=door+D.gate*.68, galleryX=S+A*.48;
+const {lowerX,upperX,foot,turn,level}=stair;
+// A continuous eye height follows each flight. The landing stays level as
+// the camera crosses from the short flight to the gallery-side return.
+function stairHeight(x,depth){
+  if(depth>=turn)return level;
+  if(x<stair.divider)return level*clamp((depth-foot)/(turn-foot),0,1);
+  return level+(H-level)*clamp((turn-depth)/(turn-stair.top),0,1);
+}
 const route=[
   [0, entrance,-3.6, -9, 14],
   [2, entrance,-1.4, 0, 1],
   [4, entrance, .95, -9,-3],
   [6, .45, F-1.1, -35,-1],
   [8,-.92, F-.18, -6, 5],
-  [10,-1.3, F+1.6, 10,20],
-  [12,-1.18,foot-.43, 38,14],
-  [14,-.34,foot+.95,108, 2],
-  [16,1.03,foot+1.35,154, 3],
-  [17.5,stairX,foot+.86,180,12],
-  [18.5,stairX,foot,180,17],
-  [23,stairX,F,180,-4],
-  [24,stairX,F-.85,199,-3],
-  [26,stairX,F-1.34,265, 2],
+  [10,-1.4,foot+.22, 28,12],
+  [11.7,-1.36,foot+.32, 76,2],
+  [13,-.65,F+.68, 60,-8],
+  [14.4,lowerX,foot-.64, 6,-12],
+  [15.2,lowerX,foot,0,-8],
+  [16.7,lowerX,turn,6,-16],
+  [17.4,lowerX,turn+.54,36,-19],
+  [18.2,(lowerX+upperX)/2,turn+.78,90,-16],
+  [19,upperX,turn+.54,146,2],
+  [19.8,upperX,turn,180,13],
+  [22.6,upperX,stair.top,180,-3],
+  [23.4,upperX,F,180,-7],
+  [24,upperX,F-.65,199,-3],
+  [26,upperX,F-1.34,265,2],
   [28,galleryX,F-.95,322,-9],
   [30,galleryX,F+.55,352,-4],
   [33,galleryX,(F+Z)/2,330,-16],
@@ -49,7 +62,7 @@ const route=[
   [45,-1.35,Z+B*.40,171, 5]
 ];
 const stops=[[0,'Street entrance'],[3.4,'Through the gate'],[7.8,'Double-height space'],
-  [14,'Staircase'],[23,'Front mezzanine'],[29,'Side gallery'],[37,'Rear mezzanine']];
+  [12,'Lower stairs'],[16.7,'Stair landing'],[19.4,'Upper stairs'],[22.6,'Front mezzanine'],[29,'Side gallery'],[37,'Rear mezzanine']];
 const duration=route.at(-1)[0], radians=Math.PI/180;
 // Monotone cubic interpolation keeps corners within the clear width of the
 // stairs and gallery. The heading is continuous through each camera turn.
@@ -64,7 +77,7 @@ function routeAt(time){
   }
   const [x,depth,yaw,pitch]=[1,2,3,4].map(k=>
     a[k]+(b[k]-a[k])*u*u*(3-2*u)+span*u*(1-u)*((1-u)*tangent(i,k)-u*tangent(i+1,k)));
-  const floor=time<18.5?0:time>=23?H:H*(foot-depth)/D.run;
+  const floor=time<14.4?0:time>=22.6?H:stairHeight(x,depth);
   return {eye:[x,1.6+floor,-depth],yaw:yaw*radians,pitch:pitch*radians};
 }
 const seek=$('seek'),play=$('play'),tourButton=$('tour');
@@ -308,13 +321,18 @@ function move(key,step){
   let delta=mul(({w:f,s:mul(f,-1),a:mul(r,-1),d:r})[key],step);
   const [x,,z]=add(eye,delta),a=-z;
   const upper=eye[1]>H+1.48;
-  const stair=x>S-1&&x<S&&a>F&&a<F+D.run;
   if(Math.abs(x)>X-.21||a>L-.27||a< -3.8)return;
   if(a>-.42&&a<.85&&(x<door+.4||x>door+D.gate-.1))return;
-  if(upper&&a>F&&a<Z&&x<S&&!stair)return;
-  let y=1.6;
-  if(stair)y+=H*(1-(a-F)/D.run);
-  else if(upper)y+=H;
+  let y=upper?H+1.6:1.6;
+  if(a>F&&a<Z&&x<S){
+    const onLanding=a>=turn&&a<=stair.back&&x>=stair.left&&x<=stair.right;
+    const onLower=a>=foot&&a<turn&&Math.abs(x-lowerX)<D.lowerWidth/2;
+    const onUpper=a<turn&&Math.abs(x-upperX)<D.upperWidth/2;
+    if(onLower||onUpper||onLanding){
+      if(a<turn+.10&&Math.abs(x-(stair.divider-.03))<.10)return;
+      y=1.6+stairHeight(x,a);
+    }else if(upper)return;
+  }
   if(Math.abs(y-eye[1])>.33)return;
   eye=[x,y,z];target=add(eye,v);invalidate();
 }
@@ -372,5 +390,12 @@ start();
 const params=new URLSearchParams(location.search);
 if(params.get('construction')==='1')openBuild();
 else if(params.get('tour')==='1')startTour();
+else if(params.get('view')==='stairs'){
+  select(4);
+  eye=[-1.23,1.49,-stair.back-1.96];
+  target=[stair.divider,1.34,-turn];
+  fov=clamp(75*Math.max(1,surface.clientHeight/surface.clientWidth)**.55,75,104);
+  $('caption').textContent='Staircase';
+}
 
 }

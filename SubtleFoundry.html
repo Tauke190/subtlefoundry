@@ -113,11 +113,11 @@ body.building #strip{background:var(--paper);padding:9px 12px;border-radius:9px}
 const pageHeader="<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 28V10L16 3L29 10V28H3ZM3 17H29M16 3V28' stroke='%23a34936' stroke-width='3' fill='none'/%3E%3C/svg%3E\">\n<title>SubtleFoundry — spatial study</title>\n<style>\n*{box-sizing:border-box}html,body{width:100%;height:100%}body{margin:0;background:#f2f1ec;color:#2c302d;font:14px Arial,sans-serif;--accent:#b34425;--paper:#fcfbf7;--edge:#30281823;--muted:#71716b;overflow:hidden}\nbody.night{background:#202830;color:#f2eee6;--paper:#2e3740;--edge:#ffffff26;--muted:#b8c1c3;--accent:#ff9968}\nmain,canvas,#photo,#sheet{position:absolute;inset:0;width:100%;height:100%}canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}#photo{object-fit:contain;pointer-events:none;opacity:.48}\nheader,footer,#strip,.float,#sheet{position:absolute}header,footer,nav,.row,.cluster,.float{display:flex;align-items:center}\nheader{left:24px;right:24px;top:22px;justify-content:space-between;pointer-events:none}header>*{pointer-events:auto}\nh1{font:normal 29px Georgia;margin:4px 0;letter-spacing:-1px}\nsmall,.tag{font:10px/1.4 'Courier New',monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}\n.tag{color:var(--accent);font-weight:bold}button,summary,label{cursor:pointer}button,select{font:inherit;color:inherit;background:none;border:0;padding:10px 12px;border-radius:6px;white-space:nowrap}button:hover,summary:hover{background:var(--edge)}\nbutton[aria-pressed=true]{color:var(--paper);background:var(--accent)}svg{vertical-align:middle}\n.cluster,.float,details,nav,aside{background:var(--paper);border:1px solid var(--edge);border-radius:10px;box-shadow:0 3px 13px #26190a09}\n.cluster,nav{padding:4px;gap:2px;font-size:13px}\naside{position:absolute;top:85px;right:24px;padding:15px;width:218px;max-height:calc(100% - 168px);overflow:auto;z-index:5}\n.row{justify-content:space-between;border-bottom:1px solid var(--edge);padding:8px 0;gap:10px;font-size:13px}\ninput{accent-color:var(--accent)}input[type=checkbox]{width:16px;height:16px}\ninput[type=range]{width:100%}p{font-size:13px;line-height:1.55;color:var(--muted)}hr{border:0;border-top:1px solid var(--edge)}\nfooter{left:0;right:0;bottom:22px;justify-content:center;pointer-events:none}footer>*{pointer-events:auto}\n#strip{left:24px;bottom:90px;pointer-events:none}#strip b{display:block;font:22px Georgia;letter-spacing:-.3px;margin:4px 0}#tip{color:var(--muted);font-size:12px}\n.float{right:24px;bottom:89px;flex-direction:column;padding:4px;gap:2px}.float button{font-size:19px;padding:7px;width:36px}\n#sheet{background:inherit;padding:87px 4% 92px}#sheet svg{width:100%;height:100%}\n#pad{position:absolute;left:24px;bottom:150px;touch-action:none}\n[hidden]{display:none!important}#source{width:min(720px,94vw);background:var(--paper);color:inherit;border:1px solid var(--edge);border-radius:14px}textarea{width:100%;height:28vh;font:12px monospace}\ndialog::backdrop{background:#17100766}#source button{border:1px solid var(--edge)}\n@media(max-width:780px),(max-height:560px){header{left:12px;right:12px;top:10px}h1{font-size:21px}.tag{font-size:9px}button{padding:9px 8px}nav{overflow:auto;max-width:96vw}footer{bottom:10px}#strip{bottom:68px;left:14px}.float{right:12px;bottom:69px}aside{top:63px;right:12px;max-height:calc(100% - 130px)}#tip{font-size:11px}#strip b{font-size:18px}.cluster,nav{font-size:12px}#sheet{padding:60px 4px 105px}#pad{bottom:130px;left:14px}}\n@media(max-width:520px){h1{font-size:18px}.tag{letter-spacing:.5px}.cluster{gap:0}.cluster button{padding:9px 6px}nav button{padding:9px 6px}}\n#play{background:var(--accent);color:var(--paper)}\n#tour{color:var(--accent);font-weight:600;box-shadow:inset 0 0 0 1px var(--edge)}\nbody.inside header>div:first-child{background:var(--paper);padding:7px 12px;border-radius:9px}\nbody.inside h1{margin:0}\n#tour::before{content:\"▶\";font-size:10px;margin-right:7px}\n#strip.inside{background:var(--paper);padding:10px 14px;border-radius:9px;box-shadow:0 2px 10px #26190a18}\n#transport{max-width:calc(100% - 24px)}\n#play{min-width:76px}\n#seek{width:clamp(95px,22vw,310px);cursor:pointer;margin:0 9px}\n#time{white-space:nowrap;font:12px monospace;color:var(--muted)}\n#speed{padding:7px 4px;margin:0 4px;background:var(--paper);cursor:pointer}\n#exitTour{font-size:19px;padding:5px 10px}\nfooter{flex-direction:column;gap:8px}\n#construction{font-weight:600}\n#construction:not([aria-pressed=true]){color:var(--accent);box-shadow:inset 0 0 0 1px var(--edge)}\n#constructionBar{width:min(440px,94vw)}\n#progress{flex:1;min-width:60px;cursor:pointer}\n#buildPlay{background:var(--accent);color:var(--paper);min-width:68px}\n#backStage,#nextStage{font-size:22px;line-height:18px;padding:8px 12px}\n#constructionBar button:disabled{opacity:.32;cursor:default}\nbody.building :is(#strip,#zoom){bottom:134px}\nbody.building #strip{background:var(--paper);padding:9px 12px;border-radius:9px}\n@media(max-width:660px){\n  #time,body.inside .tag{display:none}\n  body.inside header>div:first-child{padding:7px}\n  #nav:has(#tour:not([hidden])){display:grid;grid-template-columns:repeat(6,1fr);width:min(96vw,460px)}\n  #nav:has(#tour:not([hidden])) button:nth-child(n+7){grid-column:span 2}\n  body.building:has(#nav:not([hidden]) #tour:not([hidden])) :is(#strip,#zoom){bottom:155px}\n  body.building #strip{max-width:calc(100% - 80px)}\n  #nav[hidden]{display:none!important}\n  #nav button{padding-inline:2px}\n  body:has(#nav:not([hidden]) #tour:not([hidden])) :is(#strip,#zoom){bottom:102px}\n  body:has(#nav:not([hidden]) #tour:not([hidden])) #pad{bottom:177px}\n  #transport{width:100%;font-size:12px}\n  #seek{flex:1;min-width:40px;margin:0 4px}\n  #play{min-width:58px}\n  #speed{padding:6px 0;margin:0}\n  #strip.inside{padding:7px 10px}\n  #tour::before{display:none}\n  #nav button{font-size:clamp(10px,3vw,12px)}\n  #tip{display:none}\n}\n@media(max-width:360px){header .cluster button{padding-inline:4px} h1{font-size:16px} #strip.inside b,body.building #strip b{font-size:16px}}\n@media(max-width:440px){\n  header{flex-wrap:wrap;gap:4px}\n  header>.cluster{margin-left:auto}\n  #strip.inside{max-width:calc(100% - 85px)}\n}\n</style></head>\n<body><main id=\"viewport\"></main><img hidden id=\"photo\" alt=\"Local comparison\"><div id=\"sheet\" hidden></div>\n<header><div><div class=\"tag\">01 / Spatial study</div><h1>SubtleFoundry</h1></div>\n<div class=\"cluster\"><button id=\"light\">Evening</button><button id=\"layers\">Layers</button><button id=\"tools\">More</button></div></header>\n<aside id=\"list\" hidden></aside>\n<aside id=\"menu\" hidden>\n<small>Study tools</small>\n<button id=\"plans\" class=\"row\">Drawings</button>\n<button id=\"load\" class=\"row\">Compare a photo</button><input type=\"file\" id=\"file\" accept=\"image/*\" hidden>\n<div id=\"blend\" hidden><input type=\"range\" id=\"alpha\" value=\"48\" aria-label=\"Photo opacity\"><button id=\"clear\">Remove photo</button></div>\n<button class=\"row\" id=\"export\">Save project</button>\n<p id=\"info\"></p><p id=\"engine\">Preparing model…</p></aside>\n<div class=\"float\" id=\"zoom\"><button id=\"plus\" aria-label=\"Zoom in\">+</button><button id=\"minus\" aria-label=\"Zoom out\">−</button><button id=\"reset\" title=\"Reset view\" aria-label=\"Reset view\">↺</button></div>\n<div id=\"pad\" class=\"cluster\" hidden><button data-k=\"a\">←</button><button data-k=\"w\">↑</button><button data-k=\"s\">↓</button><button data-k=\"d\">→</button></div>\n<div id=\"strip\"><small id=\"counter\"></small><b id=\"caption\"></b><span id=\"tip\"></span></div>\n<footer>\n<div class=\"cluster\" id=\"constructionBar\" hidden>\n<button id=\"buildPlay\">Play</button>\n<button id=\"backStage\" aria-label=\"Previous construction stage\">‹</button>\n<input id=\"progress\" type=\"range\" aria-label=\"Construction progress\" min=\"0\" max=\"60\" step=\"1\" value=\"30\">\n<button id=\"nextStage\" aria-label=\"Next construction stage\">›</button>\n</div>\n<nav id=\"nav\" aria-label=\"Views\"><button id=\"tour\">Walkthrough</button><button id=\"construction\">Construction</button></nav><div class=\"cluster\" id=\"transport\" hidden>\n<button id=\"play\">Pause</button>\n<input type=\"range\" id=\"seek\" aria-label=\"Walkthrough position in seconds\" min=\"0\" step=\"0.01\" value=\"0\">\n<span id=\"time\"></span>\n<select id=\"speed\" aria-label=\"Playback speed\"><option value=\"0.5\">0.5×</option><option value=\"1\" selected>1×</option><option value=\"1.5\">1.5×</option><option value=\"2\">2×</option></select>\n<button id=\"takeover\">Walk freely</button>\n<button id=\"exitTour\" aria-label=\"Exit walkthrough\" title=\"Exit walkthrough\">×</button>\n</div></footer>\n<dialog id=\"source\"><div class=\"row\"><b>Project files</b><button id=\"close\">Close</button></div><p>Save the standalone viewer as SubtleFoundry.html and open it in a browser. The Three.js module loads online. A software renderer is built in for offline use. For a local project, open this HTML in Chrome or Edge and choose SubtleFoundry. The exporter creates viewer inside it. Existing files are preserved.</p>\n<button id=\"folder\">Save project to folder</button> <button id=\"save\">Save HTML</button> <button id=\"zip\">Vite project (.zip)</button> <button id=\"copy\">Select HTML</button><p id=\"status\"></p>\n<textarea id=\"code\" readonly spellcheck=\"false\" aria-label=\"Standalone HTML source\"></textarea></dialog>\n";
 const ownScript=document.currentScript.textContent;
 const original=pageHeader+"<script>"+ownScript+"<\/script></body></html>";
-const bundle={html:pageHeader,readme:"# SubtleFoundry\n\nRun npm install and npm run dev in SubtleFoundry/viewer. Use npm run build for a production build and npm run preview to serve it. Use a current Node 22 LTS or newer. The standalone SubtleFoundry.html also opens directly from disk. It loads Three.js 0.177.0 from jsDelivr and falls back to software rendering when offline. The Vite build uses the installed Three.js module.\n\n## Construction\n\nChoose **Construction** in the bottom bar or open `/?construction=1`. The model opens at the brickwork stage. Use the arrows to jump between seven milestones, drag the slider for smaller changes, or press **Play** to continue the build. At the end, **Replay** starts from the footings. Orbit and zoom remain available throughout. Select **Orbit** to return to the finished building.\n\nThe sequence is a visual interpretation of the construction photos. The footings, positions of temporary platforms and materials, and order of individual operations are estimates. The **Site** layer includes the temporary equipment.\n\n## Walkthrough\n\nSelect **Walkthrough** beside **Walk** in the bottom bar or open `/?tour=1` on the local server. The 45-second route enters the gate, crosses the ground floor, climbs the stairs and follows the gallery to the rear mezzanine.\n\nPause or scrub to inspect a detail. Drag to pause and look around. Resume returns the camera to the route. Choose **Walk freely** or use WASD to take over at that spot. The × button or Escape returns to the previous view.\n\n## Controls\n\nDrag to orbit. Right-drag or Shift-drag to pan. Scroll or pinch to zoom. Ground and Upper start with interior views. In Walk use WASD or arrow keys and drag to look. Enter through the right gate, turn left around the staircase, walk to the far end of the stairs and turn toward the street to climb. Walk is a floor-height camera with simple boundaries, not full collision physics. Layers affects the current view. More contains the four schematic drawings and a local image overlay. Pick Front.jpg to fit a portrait camera, then pan and zoom to refine the alignment. Images remain in the browser.\n\n## Geometry\n\nEdit src/dimensions.ts and reload. One unit equals one estimated metre. +X is street right, +Y up, -Z into the lot. The July replica indicates the main pitch and placement. August 28 and 30 show steel and brick. September 8 (133807) and September 13 (100902, 100926, 144828) establish the side gallery, stairs and central void. The October 12 photo informs the rear and interior joinery. Front.jpg sets the gabion, pedestrian gate, cladding and evening lighting. No photos are bundled.\n\nThis is a visual reconstruction. The overall size, frame spacing, tread count, wall thicknesses, roof sheet boundaries, railing details, rear infill, joinery and lighting are inferred. The neighbouring buildings are optional simple masses. The section and elevations are schematic. The drawings are unsuitable for fabrication or engineering. Calibrate width, depth and heights with field measurements before relying on them. Smaller details such as shelving and hardware have fixed sizes.\n"};
+const bundle={html:pageHeader,readme:"# SubtleFoundry\n\nRun npm install and npm run dev in SubtleFoundry/viewer. Use npm run build for a production build and npm run preview to serve it. Use a current Node 22 LTS or newer. The standalone SubtleFoundry.html also opens directly from disk. It loads Three.js 0.177.0 from jsDelivr and falls back to software rendering when offline. The Vite build uses the installed Three.js module.\n\n## Staircase\n\nOpen `/?view=stairs` for a close look from the rear corner. The four lower treads lead away from the street to a steel-framed landing. Turn right through 180° and follow the seven upper treads beside the gallery toward the front mezzanine. The landing and the mezzanine each provide the final rise of their flight.\n\nStairs.jpg shows the steelwork before decking. The September 13 overhead view (100926) and reverse view (144828) show the deck and painted rails. The step counts are inferred from those views. The widths, heights and tread depth in src/dimensions.ts are estimates.\n\n## Construction\n\nChoose **Construction** in the bottom bar or open `/?construction=1`. The model opens at the brickwork stage. Use the arrows to jump between seven milestones, drag the slider for smaller changes, or press **Play** to continue the build. At the end, **Replay** starts from the footings. Orbit and zoom remain available throughout. Select **Orbit** to return to the finished building.\n\nThe sequence is a visual interpretation of the construction photos. The footings, positions of temporary platforms and materials, and order of individual operations are estimates. The **Site** layer includes the temporary equipment.\n\n## Walkthrough\n\nSelect **Walkthrough** beside **Walk** in the bottom bar or open `/?tour=1` on the local server. The 45-second route enters the gate, crosses the ground floor, climbs the stairs and follows the gallery to the rear mezzanine.\n\nPause or scrub to inspect a detail. Drag to pause and look around. Resume returns the camera to the route. Choose **Walk freely** or use WASD to take over at that spot. The × button or Escape returns to the previous view.\n\n## Controls\n\nDrag to orbit. Right-drag or Shift-drag to pan. Scroll or pinch to zoom. Ground and Upper start with interior views. In Walk use WASD or arrow keys and drag to look. Enter through the right gate, move left toward the centre of the building and approach the short flight facing the rear. Cross the landing to your right and turn back toward the street to finish the climb. Walk is a floor-height camera with simple boundaries, not full collision physics. Layers affects the current view. More contains the four schematic drawings and a local image overlay. Pick Front.jpg to fit a portrait camera, then pan and zoom to refine the alignment. Images remain in the browser.\n\n## Geometry\n\nEdit src/dimensions.ts and reload. One unit equals one estimated metre. +X is street right, +Y up, -Z into the lot. The July replica indicates the main pitch and placement. August 28 and 30 show steel and brick. September 8 (133807) and September 13 (100902, 100926, 144828) establish the side gallery, stairs and central void. The October 12 photo informs the rear and interior joinery. Front.jpg sets the gabion, pedestrian gate, cladding and evening lighting. No photos are bundled.\n\nThis is a visual reconstruction. The overall size, frame spacing, tread count, wall thicknesses, roof sheet boundaries, railing details, rear infill, joinery and lighting are inferred. The neighbouring buildings are optional simple masses. The section and elevations are schematic. The drawings are unsuitable for fabrication or engineering. Calibrate width, depth and heights with field measurements before relying on them. Smaller details such as shelving and hardware have fixed sizes.\n"};
 const buildProject=files=>{
  const {html,model,render,drawings,control,readme}=files;
  const dims=model.slice(0,model.indexOf("const {width")).replace("const D=","export const D=");
- const data="D,W,L,H,E,R,F,B,A,X,Z,S,rise,tread,palette,layers,parts,lamps,random,add,sub,mul,cross,unit,dot,stations,door";
+ const data="D,W,L,H,E,R,F,B,A,X,Z,S,rise,tread,stair,palette,layers,parts,lamps,random,add,sub,mul,cross,unit,dot,stations,door";
  const math="import {"+data+"} from './model.js';\n";
  const js=control.replace("const T=await import('https://cdn.jsdelivr.net/npm/three@0.177.0/build/three.module.js');","const T=await loadThree();");
  const page=html.replace('<button class="row" id="export">Save project</button>','').split('<dialog')[0];
@@ -125,7 +125,7 @@ const buildProject=files=>{
  'package.json':JSON.stringify({name:"subtlefoundry",private:true,type:"module",scripts:{dev:"vite",build:"tsc --noEmit && vite build",preview:"vite preview"},dependencies:{three:"0.177.0"},devDependencies:{"@types/three":"0.177.0",typescript:"~5.8.3",vite:"^6.3.5"}},null,2),
  'tsconfig.json':JSON.stringify({compilerOptions:{target:"ES2022",module:"ESNext",moduleResolution:"Bundler",allowJs:true,checkJs:false,strict:true,skipLibCheck:true,noEmit:true},include:["src"]},null,2),
  'index.html':page+'<script type="module" src="./src/main.ts"><\/script></body></html>',
- 'src/main.ts':"import {boot} from './viewer.js';\nimport {D} from './dimensions';\nconst loadThree = ():Promise<typeof import('three')> => import('three');\nif (D.front+D.rear+D.run>=D.depth || D.ridge<=D.eave || D.eave<=D.deck || D.width/2<=D.walk+1 || D.steps<1) throw new Error('Incompatible deck, stair or roof dimensions');\nboot(loadThree);\n",
+ 'src/main.ts':"import {boot} from './viewer.js';\nimport {D} from './dimensions';\nconst loadThree = ():Promise<typeof import('three')> => import('three');\nif (D.front+D.rear+D.topLanding+(D.upperRises-1)*D.tread+D.landingDepth>=D.depth || D.ridge<=D.eave || D.eave<=D.deck || D.width/2<=D.walk+D.lowerWidth+D.upperWidth+.16 || D.lowerRises<2 || D.upperRises<=D.lowerRises) throw new Error('Incompatible deck, stair or roof dimensions');\nboot(loadThree);\n",
  'src/dimensions.ts':dims,
  'src/model.js':"import {D} from './dimensions';\n"+model.slice(model.indexOf("const {width"))+"\nexport {"+data+"};\n",
  'src/drawings.js':math+"export "+drawings.trim()+"\n",
@@ -137,9 +137,21 @@ const buildProject=files=>{
 // File model
 // Coordinates in metres. Origin at the street threshold, positive Y up.
 const D={width:6.4, depth:14.4, deck:2.75, eave:4.55, ridge:5.8,
-  front:3.8, rear:3.25, walk:1.05, steps:14, run:3.55, bays:8, gate:1.02};
+  front:3.8, rear:3.25, walk:1.05, bays:8, gate:1.02,
+  // Two flights share a landing. Each count includes the rise onto its platform.
+  lowerRises:5, upperRises:8, tread:.22, lowerWidth:.86, upperWidth:.94,
+  landingDepth:1.28, topLanding:.73};
 const {width:W,depth:L,deck:H,eave:E,ridge:R,front:F,rear:B,walk:A}=D;
-const X=W/2, Z=L-B, S=X-A, rise=H/D.steps, tread=D.run/D.steps;
+const X=W/2, Z=L-B, S=X-A, rise=H/(D.lowerRises+D.upperRises), tread=D.tread;
+// Depth increases away from the street. The short flight goes into the lot,
+// and the upper flight returns along the gallery side of the same opening.
+const top=F+D.topLanding, turnDepth=top+(D.upperRises-1)*tread;
+const right=S-.10, divider=right-D.upperWidth, left=divider-.06-D.lowerWidth;
+const stair={
+  left,right,divider,top,turn:turnDepth,back:turnDepth+D.landingDepth,
+  foot:turnDepth-(D.lowerRises-1)*tread, level:D.lowerRises*rise,
+  lowerX:left+D.lowerWidth/2, upperX:right-D.upperWidth/2
+};
 const palette={
   oxide:0x86372b, red:0xa34936, dark:0x463635, seam:0x655e52, wire:0x665747,
   tin:0xbabbb6, zinc:0xe0ded5, milk:0xc3d1ce, glass:0x637479,
@@ -235,7 +247,7 @@ for(const a of [0,L]){
 }
 stage(10);
 box('oxide',S,H-.14,-(F+Z)/2,.085,.18,Z-F);
-for(const a of [F,F+D.run,Z])box('oxide',S,H/2,-a,.084,H,.084);
+for(const a of [F,stair.back,Z])box('oxide',S,H/2,-a,.084,H,.084);
 group=1;
 for(const s of [-1,1]){
   // Staggered brick courses in the unfinished bays, replaced by the full wall.
@@ -260,6 +272,10 @@ for(const s of [-1,1]){
   stage(0);
   box('slab',s*(X-.11),.1,-L/2,.16,.2,L);
 }
+// The short brick return under the gallery backs the upper stringer.
+stage(36);
+box('brick',S+.066,(H-.29)/2,-(F+turnDepth)/2,.11,H-.29,turnDepth-F);
+box('brick',(S+X)/2,(H-.29)/2,-turnDepth,A,H-.29,.11);
 stage(28);
 box('brick',0,(H-.26)/2,-L,W,H-.26,.14);
 stage(41);
@@ -273,21 +289,80 @@ function rail(x,z,u,v){
   for(let dy of [.48,.96])beam('oxide',[x,H+dy,z],[u,H+dy,v],.034);
 }
 stage(48);
-rail(-X,-F,S-1,-F);rail(S,-F,S,-Z);rail(-X,-Z,S,-Z);
+rail(-X,-F,divider,-F);rail(S,-F,S,-Z);rail(-X,-Z,S,-Z);
+
 group=3;
-for(let j=0;j<D.steps;j++){
-  stage(46+Math.floor(4*(1-j/D.steps)));
-  const z=-F-(j+.5)*tread;
-  box('wood',S-.5,H-j*rise-.035,z,.94,.07,tread+.02);
-  box('red',S-.5,H-j*rise-.09,z,.96,.043,.04);
-}
-for(const x of [S-.99,S-.02]){
+// Stairs.jpg shows the open steel frame. The September 13 overhead view
+// shows the full landing deck and the two flights side by side.
+function stairAssembly(){
+  const {turn,back,foot,level,lowerX,upperX}=stair;
+  const span=right-left,mid=(left+right)/2;
+  const post=(x,d,y0,y1)=>box('red',x,(y0+y1)/2,-d,.042,y1-y0,.042);
+  const tube=(x,d,y,u,e,v)=>beam('red',[x,y,-d],[u,v,-e],.04);
+  function frame(x0,x1,d0,d1,y){
+    const depth=d1-d0,width=x1-x0;
+    for(const d of [d0+.023,d1-.023])box('oxide',(x0+x1)/2,y-.07,-d,width,.066,.046);
+    const bays=Math.ceil(width/.42);
+    for(let i=0;i<=bays;i++){
+      box('oxide',x0+.023+(width-.046)*i/bays,y-.07,-(d0+d1)/2,.046,.066,depth-.046);
+    }
+  }
   stage(45);
-  beam('oxide',[x,H-.1,-F],[x,.06,-F-D.run],.065,.17);
+  frame(left,right,turn,back,level);
+  frame(divider,right,F,top,H);
+  for(const x of [left+.021,right-.021]){
+    for(const d of [turn+.021,back-.021])post(x,d,0,level);
+    tube(x,turn,.025,x,back,.025);
+  }
+  for(const d of [turn,back])tube(left,d,.025,right,d,.025);
+  for(const x of [divider,right])post(x,top,0,H);
+  // Each open tread is housed between two deep timber side boards.
+  function flight(x,width,d0,d1,base,count){
+    const end=base+rise*count;
+    // A horizontal seat rests on the floor or the steel landing rim.
+    const dir=Math.sign(d1-d0);
+    const seat=base===0?0:.075;
+    const profile=[[base,d0-dir*seat],[base,d0+dir*.09],
+      [end-.235,d1],[end+.035,d1],[base+.25,d0-dir*seat]];
+    for(const side of [-1,1]){
+      const edge=x+side*(width/2-.025);
+      const outline=profile.map(([y,d])=>[edge-.025,y,-d]);
+      if(d1<d0)outline.reverse();
+      solid('wood',outline,[.05,0,0],1.08);
+    }
+    for(let j=1;j<count;j++){
+      const d=d0+(d1-d0)*(j-.5)/(count-1);
+      box('ply',x,base+rise*j-.016,-d,width-.094,.032,tread+.012,.94);
+    }
+  }
+  stage(46);
+  flight(lowerX,D.lowerWidth,foot,turn,0,D.lowerRises);
+  // Timber bears directly on the front crossbar until the floor is laid.
+  stage(47,48);
+  box('wood',upperX,level-.019,-turn,D.upperWidth,.038,.105);
+  stage(47);
+  flight(upperX,D.upperWidth,turn,top,level,D.upperRises);
+  stage(48);
+  box('ply',mid,level-.019,-(turn+back)/2,span,.038,back-turn);
+  box('ply',upperX,H-.019,-(F+top)/2,D.upperWidth,.038,top-F);
+  // Three sides of the landing are guarded. Leave the front edge clear
+  // for the turn between flights, with a single sloping rail at the divider.
+  stage(49);
+  const guard=level+.94;
+  for(const x of [left+.021,right-.021]){
+    for(const d of [turn+.021,back-.021])post(x,d,level,guard);
+    tube(x,turn,guard,x,back,guard);
+  }
+  tube(left,back-.021,guard,right,back-.021,guard);
   stage(50);
-  beam('red',[x,H+.96,-F],[x,.96,-F-D.run],.046);
-  for(let j=0;j<=4;j++)box('oxide',x,H*(1-j/4)+.48,-F-D.run*j/4,.036,.96,.036);
+  const spine=divider-.03;
+  post(spine,turn+.02,level-.09,guard);
+  post(divider,top,H,H+.96);
+  tube(spine,turn,guard,divider,top,H+.96);
+  tube(divider,top,H+.96,divider,F,H+.96);
+  tube(divider,top,H+.48,divider,F,H+.48);
 }
+stairAssembly();
 // Corrugated upper gables and sheets. Each strip follows the roof slope.
 group=4;stage(42);
 function panel(m,x0,x1,y0,y1,z,peak=0){
@@ -568,7 +643,6 @@ function software(){
 
 // End render
 // File drawings
-
 function drawing(i){
   const paths=[],textSize=.29;
   const line=(x,y,u,v,c='currentColor',width=.035)=>paths.push('<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+width+'"/>');
@@ -586,8 +660,20 @@ function drawing(i){
       line(0,L,door,L,accent,.1);line(door+D.gate,L,X,L,accent,.1);
       line(door,L,door+D.gate*.29,L-.95*D.gate,accent,.07);
     }
-    rect(S-1,L-F-D.run,1,D.run);
-    for(let j=1;j<D.steps;j++)line(S-1,L-F-j*tread,S,L-F-j*tread);
+    const {left,right,divider,turn,foot,top,back,lowerX,upperX}=stair;
+    rect(left,L-back,right-left,back-turn,fill);
+    rect(divider,L-top,D.upperWidth,top-F,fill);
+    function planFlight(x,start,width,count){
+      rect(x,L-turn,width,turn-start);
+      for(let j=1;j<count-1;j++)line(x,L-start-j*tread,x+width,L-start-j*tread);
+    }
+    planFlight(left,foot,D.lowerWidth,D.lowerRises);
+    planFlight(divider,top,D.upperWidth,D.upperRises);
+    const bend=L-(turn+back)/2, end=L-top;
+    line(lowerX,L-foot,lowerX,bend,accent);
+    line(lowerX,bend,upperX,bend,accent);
+    line(upperX,bend,upperX,end,accent);
+    for(const dx of [-.12,.12])line(upperX,end,upperX+dx,end-.18,accent);
     for(let a of stations)for(let s of [-1,1])rect(s*(X-.07)-.07,L-a-.07,.14,.14,accent);
     for(let a of [0,F,Z,L])rect(-.065,L-a-.065,.13,.13,accent);
     label(0,-.42,W+' m');label(0,L+.75,'STREET');label(X+1,L/2,L+' m');
@@ -602,10 +688,13 @@ function drawing(i){
     rect(0,0,L,R);rect(0,H-.16,F,.16,fill);rect(Z,H-.16,B,.16,fill);
     for(let a of stations)line(a,0,a,E,accent,.08);
     line(0,E,L,E,accent,.06);line(0,H,L,H,accent);
-    for(let j=0;j<D.steps;j++){
-      const x=F+j*tread,y=H-j*rise;
-      line(x,y,x+tread,y);line(x+tread,y,x+tread,y-rise);
-    }
+    rect(stair.turn,stair.level-.09,D.landingDepth,.09,fill);
+    rect(F,H-.09,D.topLanding,.09,fill);
+    for(const x of [stair.turn,stair.back])line(x,0,x,stair.level+.94,accent);
+    line(stair.back,stair.level+.94,stair.turn,stair.level+.94,accent);
+    line(stair.turn,stair.level+.94,stair.top,H+.96,accent);
+    for(let j=1;j<D.lowerRises;j++)rect(stair.foot+(j-1)*tread,j*rise-.035,tread,.035);
+    for(let j=1;j<D.upperRises;j++)rect(stair.turn-j*tread,stair.level+j*rise-.035,tread,.035);
     label(F/2,H+.55,F+' m');label(L-B/2,H+.55,B+' m');label(L/2,-.6,L+' m');label(L+1,E,E+' m');
   }
   const bounds=i<2?[-X-1.8,-1,W+3.6,L+2.25]:i===2?[-X-1.8,-1,W+3.6,R+2]:[-1,-1,L+3,R+2];
@@ -632,22 +721,35 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const surface=$('viewport');
 // Time, X, depth into the lot, continuous heading and pitch in degrees.
 // Keep the camera right of the gate leaf and pass the central column on the left.
-const entrance=door+D.gate*.68, stairX=S-.5, galleryX=S+A*.48, foot=F+D.run;
+const entrance=door+D.gate*.68, galleryX=S+A*.48;
+const {lowerX,upperX,foot,turn,level}=stair;
+// A continuous eye height follows each flight. The landing stays level as
+// the camera crosses from the short flight to the gallery-side return.
+function stairHeight(x,depth){
+  if(depth>=turn)return level;
+  if(x<stair.divider)return level*clamp((depth-foot)/(turn-foot),0,1);
+  return level+(H-level)*clamp((turn-depth)/(turn-stair.top),0,1);
+}
 const route=[
   [0, entrance,-3.6, -9, 14],
   [2, entrance,-1.4, 0, 1],
   [4, entrance, .95, -9,-3],
   [6, .45, F-1.1, -35,-1],
   [8,-.92, F-.18, -6, 5],
-  [10,-1.3, F+1.6, 10,20],
-  [12,-1.18,foot-.43, 38,14],
-  [14,-.34,foot+.95,108, 2],
-  [16,1.03,foot+1.35,154, 3],
-  [17.5,stairX,foot+.86,180,12],
-  [18.5,stairX,foot,180,17],
-  [23,stairX,F,180,-4],
-  [24,stairX,F-.85,199,-3],
-  [26,stairX,F-1.34,265, 2],
+  [10,-1.4,foot+.22, 28,12],
+  [11.7,-1.36,foot+.32, 76,2],
+  [13,-.65,F+.68, 60,-8],
+  [14.4,lowerX,foot-.64, 6,-12],
+  [15.2,lowerX,foot,0,-8],
+  [16.7,lowerX,turn,6,-16],
+  [17.4,lowerX,turn+.54,36,-19],
+  [18.2,(lowerX+upperX)/2,turn+.78,90,-16],
+  [19,upperX,turn+.54,146,2],
+  [19.8,upperX,turn,180,13],
+  [22.6,upperX,stair.top,180,-3],
+  [23.4,upperX,F,180,-7],
+  [24,upperX,F-.65,199,-3],
+  [26,upperX,F-1.34,265,2],
   [28,galleryX,F-.95,322,-9],
   [30,galleryX,F+.55,352,-4],
   [33,galleryX,(F+Z)/2,330,-16],
@@ -659,7 +761,7 @@ const route=[
   [45,-1.35,Z+B*.40,171, 5]
 ];
 const stops=[[0,'Street entrance'],[3.4,'Through the gate'],[7.8,'Double-height space'],
-  [14,'Staircase'],[23,'Front mezzanine'],[29,'Side gallery'],[37,'Rear mezzanine']];
+  [12,'Lower stairs'],[16.7,'Stair landing'],[19.4,'Upper stairs'],[22.6,'Front mezzanine'],[29,'Side gallery'],[37,'Rear mezzanine']];
 const duration=route.at(-1)[0], radians=Math.PI/180;
 // Monotone cubic interpolation keeps corners within the clear width of the
 // stairs and gallery. The heading is continuous through each camera turn.
@@ -674,7 +776,7 @@ function routeAt(time){
   }
   const [x,depth,yaw,pitch]=[1,2,3,4].map(k=>
     a[k]+(b[k]-a[k])*u*u*(3-2*u)+span*u*(1-u)*((1-u)*tangent(i,k)-u*tangent(i+1,k)));
-  const floor=time<18.5?0:time>=23?H:H*(foot-depth)/D.run;
+  const floor=time<14.4?0:time>=22.6?H:stairHeight(x,depth);
   return {eye:[x,1.6+floor,-depth],yaw:yaw*radians,pitch:pitch*radians};
 }
 const seek=$('seek'),play=$('play'),tourButton=$('tour');
@@ -918,13 +1020,18 @@ function move(key,step){
   let delta=mul(({w:f,s:mul(f,-1),a:mul(r,-1),d:r})[key],step);
   const [x,,z]=add(eye,delta),a=-z;
   const upper=eye[1]>H+1.48;
-  const stair=x>S-1&&x<S&&a>F&&a<F+D.run;
   if(Math.abs(x)>X-.21||a>L-.27||a< -3.8)return;
   if(a>-.42&&a<.85&&(x<door+.4||x>door+D.gate-.1))return;
-  if(upper&&a>F&&a<Z&&x<S&&!stair)return;
-  let y=1.6;
-  if(stair)y+=H*(1-(a-F)/D.run);
-  else if(upper)y+=H;
+  let y=upper?H+1.6:1.6;
+  if(a>F&&a<Z&&x<S){
+    const onLanding=a>=turn&&a<=stair.back&&x>=stair.left&&x<=stair.right;
+    const onLower=a>=foot&&a<turn&&Math.abs(x-lowerX)<D.lowerWidth/2;
+    const onUpper=a<turn&&Math.abs(x-upperX)<D.upperWidth/2;
+    if(onLower||onUpper||onLanding){
+      if(a<turn+.10&&Math.abs(x-(stair.divider-.03))<.10)return;
+      y=1.6+stairHeight(x,a);
+    }else if(upper)return;
+  }
   if(Math.abs(y-eye[1])>.33)return;
   eye=[x,y,z];target=add(eye,v);invalidate();
 }
@@ -982,6 +1089,13 @@ start();
 const params=new URLSearchParams(location.search);
 if(params.get('construction')==='1')openBuild();
 else if(params.get('tour')==='1')startTour();
+else if(params.get('view')==='stairs'){
+  select(4);
+  eye=[-1.23,1.49,-stair.back-1.96];
+  target=[stair.divider,1.34,-turn];
+  fov=clamp(75*Math.max(1,surface.clientHeight/surface.clientWidth)**.55,75,104);
+  $('caption').textContent='Staircase';
+}
 
 // End control
 for(const key of ["model","render","drawings","control"]){bundle[key]=ownScript.split("// File "+key+"\n")[1].split("\n// End "+key)[0]}

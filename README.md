@@ -2,6 +2,12 @@
 
 Run npm install and npm run dev in SubtleFoundry/viewer. Use npm run build for a production build and npm run preview to serve it. Use a current Node 22 LTS or newer. The standalone SubtleFoundry.html also opens directly from disk. It loads Three.js 0.177.0 from jsDelivr and falls back to software rendering when offline. The Vite build uses the installed Three.js module.
 
+## Staircase
+
+Open `/?view=stairs` for a close look from the rear corner. The four lower treads lead away from the street to a steel-framed landing. Turn right through 180° and follow the seven upper treads beside the gallery toward the front mezzanine. The landing and the mezzanine each provide the final rise of their flight.
+
+Stairs.jpg shows the steelwork before decking. The September 13 overhead view (100926) and reverse view (144828) show the deck and painted rails. The step counts are inferred from those views. The widths, heights and tread depth in src/dimensions.ts are estimates.
+
 ## Construction
 
 Choose **Construction** in the bottom bar or open `/?construction=1`. The model opens at the brickwork stage. Use the arrows to jump between seven milestones, drag the slider for smaller changes, or press **Play** to continue the build. At the end, **Replay** starts from the footings. Orbit and zoom remain available throughout. Select **Orbit** to return to the finished building.
@@ -16,7 +22,7 @@ Pause or scrub to inspect a detail. Drag to pause and look around. Resume return
 
 ## Controls
 
-Drag to orbit. Right-drag or Shift-drag to pan. Scroll or pinch to zoom. Ground and Upper start with interior views. In Walk use WASD or arrow keys and drag to look. Enter through the right gate, turn left around the staircase, walk to the far end of the stairs and turn toward the street to climb. Walk is a floor-height camera with simple boundaries, not full collision physics. Layers affects the current view. More contains the four schematic drawings and a local image overlay. Pick Front.jpg to fit a portrait camera, then pan and zoom to refine the alignment. Images remain in the browser.
+Drag to orbit. Right-drag or Shift-drag to pan. Scroll or pinch to zoom. Ground and Upper start with interior views. In Walk use WASD or arrow keys and drag to look. Enter through the right gate, move left toward the centre of the building and approach the short flight facing the rear. Cross the landing to your right and turn back toward the street to finish the climb. Walk is a floor-height camera with simple boundaries, not full collision physics. Layers affects the current view. More contains the four schematic drawings and a local image overlay. Pick Front.jpg to fit a portrait camera, then pan and zoom to refine the alignment. Images remain in the browser.
 
 ## Geometry
 

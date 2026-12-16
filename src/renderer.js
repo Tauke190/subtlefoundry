@@ -1,4 +1,4 @@
-import {D,W,L,H,E,R,F,B,A,X,Z,S,rise,tread,palette,layers,parts,lamps,random,add,sub,mul,cross,unit,dot,stations,door} from './model.js';
+import {D,W,L,H,E,R,F,B,A,X,Z,S,rise,tread,stair,palette,layers,parts,lamps,random,add,sub,mul,cross,unit,dot,stations,door} from './model.js';
 export function createRenderers(state){
 
 // Each triangle retains its layer, surface and local orientation.

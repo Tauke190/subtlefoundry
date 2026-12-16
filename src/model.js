@@ -1,6 +1,15 @@
 import {D} from './dimensions';
 const {width:W,depth:L,deck:H,eave:E,ridge:R,front:F,rear:B,walk:A}=D;
-const X=W/2, Z=L-B, S=X-A, rise=H/D.steps, tread=D.run/D.steps;
+const X=W/2, Z=L-B, S=X-A, rise=H/(D.lowerRises+D.upperRises), tread=D.tread;
+// Depth increases away from the street. The short flight goes into the lot,
+// and the upper flight returns along the gallery side of the same opening.
+const top=F+D.topLanding, turnDepth=top+(D.upperRises-1)*tread;
+const right=S-.10, divider=right-D.upperWidth, left=divider-.06-D.lowerWidth;
+const stair={
+  left,right,divider,top,turn:turnDepth,back:turnDepth+D.landingDepth,
+  foot:turnDepth-(D.lowerRises-1)*tread, level:D.lowerRises*rise,
+  lowerX:left+D.lowerWidth/2, upperX:right-D.upperWidth/2
+};
 const palette={
   oxide:0x86372b, red:0xa34936, dark:0x463635, seam:0x655e52, wire:0x665747,
   tin:0xbabbb6, zinc:0xe0ded5, milk:0xc3d1ce, glass:0x637479,
@@ -96,7 +105,7 @@ for(const a of [0,L]){
 }
 stage(10);
 box('oxide',S,H-.14,-(F+Z)/2,.085,.18,Z-F);
-for(const a of [F,F+D.run,Z])box('oxide',S,H/2,-a,.084,H,.084);
+for(const a of [F,stair.back,Z])box('oxide',S,H/2,-a,.084,H,.084);
 group=1;
 for(const s of [-1,1]){
   // Staggered brick courses in the unfinished bays, replaced by the full wall.
@@ -121,6 +130,10 @@ for(const s of [-1,1]){
   stage(0);
   box('slab',s*(X-.11),.1,-L/2,.16,.2,L);
 }
+// The short brick return under the gallery backs the upper stringer.
+stage(36);
+box('brick',S+.066,(H-.29)/2,-(F+turnDepth)/2,.11,H-.29,turnDepth-F);
+box('brick',(S+X)/2,(H-.29)/2,-turnDepth,A,H-.29,.11);
 stage(28);
 box('brick',0,(H-.26)/2,-L,W,H-.26,.14);
 stage(41);
@@ -134,21 +147,80 @@ function rail(x,z,u,v){
   for(let dy of [.48,.96])beam('oxide',[x,H+dy,z],[u,H+dy,v],.034);
 }
 stage(48);
-rail(-X,-F,S-1,-F);rail(S,-F,S,-Z);rail(-X,-Z,S,-Z);
+rail(-X,-F,divider,-F);rail(S,-F,S,-Z);rail(-X,-Z,S,-Z);
+
 group=3;
-for(let j=0;j<D.steps;j++){
-  stage(46+Math.floor(4*(1-j/D.steps)));
-  const z=-F-(j+.5)*tread;
-  box('wood',S-.5,H-j*rise-.035,z,.94,.07,tread+.02);
-  box('red',S-.5,H-j*rise-.09,z,.96,.043,.04);
-}
-for(const x of [S-.99,S-.02]){
+// Stairs.jpg shows the open steel frame. The September 13 overhead view
+// shows the full landing deck and the two flights side by side.
+function stairAssembly(){
+  const {turn,back,foot,level,lowerX,upperX}=stair;
+  const span=right-left,mid=(left+right)/2;
+  const post=(x,d,y0,y1)=>box('red',x,(y0+y1)/2,-d,.042,y1-y0,.042);
+  const tube=(x,d,y,u,e,v)=>beam('red',[x,y,-d],[u,v,-e],.04);
+  function frame(x0,x1,d0,d1,y){
+    const depth=d1-d0,width=x1-x0;
+    for(const d of [d0+.023,d1-.023])box('oxide',(x0+x1)/2,y-.07,-d,width,.066,.046);
+    const bays=Math.ceil(width/.42);
+    for(let i=0;i<=bays;i++){
+      box('oxide',x0+.023+(width-.046)*i/bays,y-.07,-(d0+d1)/2,.046,.066,depth-.046);
+    }
+  }
   stage(45);
-  beam('oxide',[x,H-.1,-F],[x,.06,-F-D.run],.065,.17);
+  frame(left,right,turn,back,level);
+  frame(divider,right,F,top,H);
+  for(const x of [left+.021,right-.021]){
+    for(const d of [turn+.021,back-.021])post(x,d,0,level);
+    tube(x,turn,.025,x,back,.025);
+  }
+  for(const d of [turn,back])tube(left,d,.025,right,d,.025);
+  for(const x of [divider,right])post(x,top,0,H);
+  // Each open tread is housed between two deep timber side boards.
+  function flight(x,width,d0,d1,base,count){
+    const end=base+rise*count;
+    // A horizontal seat rests on the floor or the steel landing rim.
+    const dir=Math.sign(d1-d0);
+    const seat=base===0?0:.075;
+    const profile=[[base,d0-dir*seat],[base,d0+dir*.09],
+      [end-.235,d1],[end+.035,d1],[base+.25,d0-dir*seat]];
+    for(const side of [-1,1]){
+      const edge=x+side*(width/2-.025);
+      const outline=profile.map(([y,d])=>[edge-.025,y,-d]);
+      if(d1<d0)outline.reverse();
+      solid('wood',outline,[.05,0,0],1.08);
+    }
+    for(let j=1;j<count;j++){
+      const d=d0+(d1-d0)*(j-.5)/(count-1);
+      box('ply',x,base+rise*j-.016,-d,width-.094,.032,tread+.012,.94);
+    }
+  }
+  stage(46);
+  flight(lowerX,D.lowerWidth,foot,turn,0,D.lowerRises);
+  // Timber bears directly on the front crossbar until the floor is laid.
+  stage(47,48);
+  box('wood',upperX,level-.019,-turn,D.upperWidth,.038,.105);
+  stage(47);
+  flight(upperX,D.upperWidth,turn,top,level,D.upperRises);
+  stage(48);
+  box('ply',mid,level-.019,-(turn+back)/2,span,.038,back-turn);
+  box('ply',upperX,H-.019,-(F+top)/2,D.upperWidth,.038,top-F);
+  // Three sides of the landing are guarded. Leave the front edge clear
+  // for the turn between flights, with a single sloping rail at the divider.
+  stage(49);
+  const guard=level+.94;
+  for(const x of [left+.021,right-.021]){
+    for(const d of [turn+.021,back-.021])post(x,d,level,guard);
+    tube(x,turn,guard,x,back,guard);
+  }
+  tube(left,back-.021,guard,right,back-.021,guard);
   stage(50);
-  beam('red',[x,H+.96,-F],[x,.96,-F-D.run],.046);
-  for(let j=0;j<=4;j++)box('oxide',x,H*(1-j/4)+.48,-F-D.run*j/4,.036,.96,.036);
+  const spine=divider-.03;
+  post(spine,turn+.02,level-.09,guard);
+  post(divider,top,H,H+.96);
+  tube(spine,turn,guard,divider,top,H+.96);
+  tube(divider,top,H+.96,divider,F,H+.96);
+  tube(divider,top,H+.48,divider,F,H+.48);
 }
+stairAssembly();
 // Corrugated upper gables and sheets. Each strip follows the roof slope.
 group=4;stage(42);
 function panel(m,x0,x1,y0,y1,z,peak=0){
@@ -283,4 +355,4 @@ for(const z of [-1.42,-3.2]){
 group=8;stage(0);
 for(const s of [-1,1])box('context',s*(X+1.57),3.65,-L/2,3,7.3,L+.38);
 
-export {D,W,L,H,E,R,F,B,A,X,Z,S,rise,tread,palette,layers,parts,lamps,random,add,sub,mul,cross,unit,dot,stations,door};
+export {D,W,L,H,E,R,F,B,A,X,Z,S,rise,tread,stair,palette,layers,parts,lamps,random,add,sub,mul,cross,unit,dot,stations,door};

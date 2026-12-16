@@ -1,4 +1,4 @@
-import {D,W,L,H,E,R,F,B,A,X,Z,S,rise,tread,palette,layers,parts,lamps,random,add,sub,mul,cross,unit,dot,stations,door} from './model.js';
+import {D,W,L,H,E,R,F,B,A,X,Z,S,rise,tread,stair,palette,layers,parts,lamps,random,add,sub,mul,cross,unit,dot,stations,door} from './model.js';
 export function drawing(i){
   const paths=[],textSize=.29;
   const line=(x,y,u,v,c='currentColor',width=.035)=>paths.push('<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+width+'"/>');
@@ -16,8 +16,20 @@ export function drawing(i){
       line(0,L,door,L,accent,.1);line(door+D.gate,L,X,L,accent,.1);
       line(door,L,door+D.gate*.29,L-.95*D.gate,accent,.07);
     }
-    rect(S-1,L-F-D.run,1,D.run);
-    for(let j=1;j<D.steps;j++)line(S-1,L-F-j*tread,S,L-F-j*tread);
+    const {left,right,divider,turn,foot,top,back,lowerX,upperX}=stair;
+    rect(left,L-back,right-left,back-turn,fill);
+    rect(divider,L-top,D.upperWidth,top-F,fill);
+    function planFlight(x,start,width,count){
+      rect(x,L-turn,width,turn-start);
+      for(let j=1;j<count-1;j++)line(x,L-start-j*tread,x+width,L-start-j*tread);
+    }
+    planFlight(left,foot,D.lowerWidth,D.lowerRises);
+    planFlight(divider,top,D.upperWidth,D.upperRises);
+    const bend=L-(turn+back)/2, end=L-top;
+    line(lowerX,L-foot,lowerX,bend,accent);
+    line(lowerX,bend,upperX,bend,accent);
+    line(upperX,bend,upperX,end,accent);
+    for(const dx of [-.12,.12])line(upperX,end,upperX+dx,end-.18,accent);
     for(let a of stations)for(let s of [-1,1])rect(s*(X-.07)-.07,L-a-.07,.14,.14,accent);
     for(let a of [0,F,Z,L])rect(-.065,L-a-.065,.13,.13,accent);
     label(0,-.42,W+' m');label(0,L+.75,'STREET');label(X+1,L/2,L+' m');
@@ -32,10 +44,13 @@ export function drawing(i){
     rect(0,0,L,R);rect(0,H-.16,F,.16,fill);rect(Z,H-.16,B,.16,fill);
     for(let a of stations)line(a,0,a,E,accent,.08);
     line(0,E,L,E,accent,.06);line(0,H,L,H,accent);
-    for(let j=0;j<D.steps;j++){
-      const x=F+j*tread,y=H-j*rise;
-      line(x,y,x+tread,y);line(x+tread,y,x+tread,y-rise);
-    }
+    rect(stair.turn,stair.level-.09,D.landingDepth,.09,fill);
+    rect(F,H-.09,D.topLanding,.09,fill);
+    for(const x of [stair.turn,stair.back])line(x,0,x,stair.level+.94,accent);
+    line(stair.back,stair.level+.94,stair.turn,stair.level+.94,accent);
+    line(stair.turn,stair.level+.94,stair.top,H+.96,accent);
+    for(let j=1;j<D.lowerRises;j++)rect(stair.foot+(j-1)*tread,j*rise-.035,tread,.035);
+    for(let j=1;j<D.upperRises;j++)rect(stair.turn-j*tread,stair.level+j*rise-.035,tread,.035);
     label(F/2,H+.55,F+' m');label(L-B/2,H+.55,B+' m');label(L/2,-.6,L+' m');label(L+1,E,E+' m');
   }
   const bounds=i<2?[-X-1.8,-1,W+3.6,L+2.25]:i===2?[-X-1.8,-1,W+3.6,R+2]:[-1,-1,L+3,R+2];
